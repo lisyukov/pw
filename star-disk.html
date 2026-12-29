@@ -88,8 +88,8 @@
  .sd-row { align-items:baseline; }
 }
 @media(max-width:370px) { .sd-field { grid-template-columns:minmax(0,1fr) 110px; } .sd-panel { padding:14px; } .sd-table tr { padding:12px; gap:10px; } .sd-big { font-size:23px; } }
-</style><link rel="stylesheet" href="portal.css?v=3"><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"></head><body>
-<script src="portal.js?v=3"></script>
+</style><link rel="stylesheet" href="portal.css?v=3"></head><body>
+<script src="portal.js?v=6"></script>
 <div class="pw-page pw-page--star"><div class="sd-shell"><header class="sd-heading"><h1>Калькулятор звёздной удачи</h1><p class="sd-note">Повышение удачи и заточка точек звёздного диска. Все расходы — в обычных метеоритах.</p></header>
 <div class="sd-sync" role="status"><span id="starStatus">Загрузка параметров…</span><button class="sd-button" id="starRetry" type="button" hidden>Повторить</button></div>
 <div class="sd-layout" id="starApp" inert><aside class="sd-sidebar">
@@ -125,7 +125,7 @@
 <td><span class="sd-cell-label">В среднем</span><span data-point-avg="9"></span></td><td><span class="sd-cell-label">Максимум</span><span data-point-max="9"></span></td><td><span class="sd-cell-label">Состояние</span><span data-point-status="9"></span></td></tr><tr data-point="10"><td>№ 10</td><td><label class="sd-cell-label" for="star-10Current">Сейчас</label><select id="star-10Current" class="sd-select" data-star="point10Current" aria-label="Точка 10: Сейчас"><option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option><option value="7">+7</option><option value="8">+8</option><option value="9">+9</option><option value="10">+10</option><option value="11">+11</option><option value="12">+12</option><option value="13">+13</option><option value="14">+14</option><option value="15">+15</option><option value="16">+16</option><option value="17">+17</option><option value="18">+18</option><option value="19">+19</option><option value="20">+20</option></select></td><td><label class="sd-cell-label" for="star-10Target">Цель</label><select id="star-10Target" class="sd-select" data-star="point10Target" aria-label="Точка 10: Цель"><option value="0">+0</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option><option value="7">+7</option><option value="8">+8</option><option value="9">+9</option><option value="10">+10</option><option value="11">+11</option><option value="12">+12</option><option value="13">+13</option><option value="14">+14</option><option value="15">+15</option><option value="16">+16</option><option value="17">+17</option><option value="18">+18</option><option value="19">+19</option><option value="20">+20</option></select></td><td><label class="sd-cell-label" for="star-10Dust">Пыль</label><input id="star-10Dust" class="sd-input" data-star="point10Dust" inputmode="numeric" aria-label="Пыль точки 10"><div class="sd-dust-progress" aria-hidden="true"><span data-dust="10"></span></div></td>
 <td><span class="sd-cell-label">В среднем</span><span data-point-avg="10"></span></td><td><span class="sd-cell-label">Максимум</span><span data-point-max="10"></span></td><td><span class="sd-cell-label">Состояние</span><span data-point-status="10"></span></td></tr></tbody></table><p class="sd-note">Учитываются первые N точек. Пыль — накопленный прогресс гаранта; она применяется только к ближайшему переходу.</p></section>
 <section class="sd-panel"><h2>Расход метеоритов</h2><div id="starBreakdown" aria-live="polite"></div></section>
-<div class="sd-footer"><button class="sd-button" id="starExport" type="button">Скачать копию</button><button class="sd-button" id="starReset" type="button">Сбросить параметры</button></div>
+<div class="sd-footer"><button class="sd-button" id="starReset" type="button">Сбросить параметры</button></div>
 
 </main></div></div></div>
 <script>
@@ -246,7 +246,7 @@
     }
     document.getElementById('starRetry').addEventListener('click',()=>{
         if(!ready)return load();
-        if(conflict){if(confirm('Загрузить параметры из браузера и отменить ваши несохранённые изменения? При необходимости сначала скачайте JSON.'))load();}
+        if(conflict){if(confirm('Загрузить параметры из браузера и отменить ваши несохранённые изменения?'))load();}
         else flush();
     });
     window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue='';}});
@@ -256,7 +256,7 @@
         if(el.tagName==='INPUT'&&el.type!=='checkbox'&&el.type!=='radio')el.addEventListener('blur',()=>{const v=state[el.dataset.star];el.value=v===null?'':nf.format(v);});
     });
     document.getElementById('starReset').addEventListener('click',()=>{if(!ready||!confirm('Сбросить параметры калькулятора звёздной удачи?'))return;state={...DEFAULTS};syncInputs();render();save();});
-    document.getElementById('starExport').addEventListener('click',()=>{if(!ready)return;const data={version:2,revision,parameters:state,result:calculate(state)};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='star-disk.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+
     document.getElementById('starApply').addEventListener('click',()=>{if(!ready)return;const target=number(document.getElementById('starBulk').value);for(let i=1;i<=state.pointCount;i++)state['point'+i+'Target']=target;syncInputs();render();save();});
     syncInputs();render();load();
 })();

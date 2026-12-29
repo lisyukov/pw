@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Калькулятор камней</title>
     <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="portal.css?v=3"><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"></head>
+<link rel="stylesheet" href="portal.css?v=3"></head>
 <body>
-    <script src="portal.js?v=3"></script>
+    <script src="portal.js?v=6"></script>
     <div class="pw-page pw-page--stones">
     
     <div class="container">
@@ -18,6 +18,26 @@
         </header>
         
         <main>
+                <div class="calculation-settings">
+                    <h3>Что считаем?</h3>
+                    <div class="settings-row">
+                        <label>
+                            Тип
+                            <select id="calcType" class="calc-select">
+                                <option value="камни" selected>Камни</option>
+                                <option value="шмотки" >Шмотки</option>
+                            </select>
+                        </label>
+                        <label>
+                            Сколько?
+                            <input type="number" id="calcQuantity" class="calc-input" value="7" min="1">
+                        </label>
+                        <label>
+                            Нужно абсолютов
+                            <input type="text" id="neededAbs" class="calc-input needed-abs" value="504.00" readonly>
+                        </label>
+                    </div>
+                </div>
             <div class="calculator-wrapper">
                 <table class="calc-table">
                     <thead>
@@ -1323,31 +1343,6 @@
                         </tr>
                     </tfoot>
                 </table>
-                
-                <div class="calculation-settings">
-                    <h3>Что считаем?</h3>
-                    <div class="settings-row">
-                        <label>
-                            Тип
-                            <select id="calcType" class="calc-select">
-                                <option value="камни" selected>Камни</option>
-                                <option value="шмотки" >Шмотки</option>
-                            </select>
-                        </label>
-                        <label>
-                            Сколько?
-                            <input type="number" id="calcQuantity" class="calc-input" value="7" min="1">
-                        </label>
-                        <label>
-                            Нужно абсолютов
-                            <input type="text" id="neededAbs" class="calc-input needed-abs" value="504.00" readonly>
-                        </label>
-                    </div>
-                </div>
-                
-                <div class="info-block">
-                    <p><strong>Совет:</strong> Если у вас твины с древними монетами, одинаково выгодно тянуть камни светлого духа и асуров. Лагеря и государя не выгодно.</p>
-                </div>
             </div>
         </main>
     </div>

@@ -406,10 +406,10 @@
             }
         }
     </style>
-<link rel="stylesheet" href="portal.css?v=3"><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"></head>
+<link rel="stylesheet" href="portal.css?v=3"></head>
 
 <body>
-    <script src="portal.js?v=3"></script>
+    <script src="portal.js?v=6"></script>
     <div class="pw-page pw-page--night">
         <div class="night-shell">
             <header class="night-heading">
@@ -530,8 +530,7 @@
                 <div>
                     <div class="night-grades" id="nightResults" aria-live="polite"></div>
                     
-                    <div class="night-footer"><button class="night-btn" type="button" id="nightExport">Скачать
-                            JSON</button><button class="night-btn" type="button" id="nightReset">Сбросить
+                    <div class="night-footer"><button class="night-btn" type="button" id="nightReset">Сбросить
                             параметры</button></div>
                     
                 </div>
@@ -659,7 +658,7 @@
             }
             document.getElementById('nightRetry').addEventListener('click', () => {
                 if (!ready) return load();
-                if (conflict) {if (confirm('Загрузить параметры из браузера и отменить ваши несохранённые изменения? При необходимости сначала скачайте JSON.')) load();}
+                if (conflict) {if (confirm('Загрузить параметры из браузера и отменить ваши несохранённые изменения?')) load();}
                 else flush();
             });
             window.addEventListener('beforeunload', e => {if (dirty || saving) {e.preventDefault(); e.returnValue = '';} });
@@ -670,7 +669,7 @@
             });
             document.getElementById('nightResults').addEventListener('click', e => {if (!ready) return; const b = e.target.closest('[data-current]'); if (!b) return; const grade = number(b.dataset.current); state.current = state.current === grade ? 0 : grade; syncInputs(); render(); save();});
             document.getElementById('nightReset').addEventListener('click', () => {if (!ready) return; if (!confirm('Сбросить параметры этого калькулятора?')) return; state = {...DEFAULTS}; syncInputs(); render(); save();});
-            document.getElementById('nightExport').addEventListener('click', () => {if (!ready) return; const data = {version: 2, revision, parameters: state, results: [calculateGrade(state, 1), calculateGrade(state, 2)]}; const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'night-weapon.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);});
+
             document.querySelectorAll('.night-field img').forEach(img => img.addEventListener('error', () => img.remove(), {once: true}));
             syncInputs(); render(); load();
         })();

@@ -7,7 +7,7 @@ ul{padding-left:20px;margin:8px 0}.item-icon{display:inline-grid;place-items:cen
 .subscription-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));align-items:end;gap:12px}.subscription-settings input,.subscription-settings select{display:block;width:100%;height:40px;margin-top:6px}.subscription-settings p{grid-column:1/-1;color:#636366}footer .loot-count{color:inherit}.loot-count{display:block;font-weight:400;color:#636366}
 footer{background:#fff;color:#1c1c1e}.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}.summary-grid>div{background:#f2f2f7;border-radius:9px;padding:12px;font-weight:600;color:#636366}.summary-grid output{display:block;font-size:clamp(16px,2vw,24px);color:#1c1c1e}.summary-grid [data-result="profit"] output,.summary-grid [data-result="profit"] small{color:#126034}.summary-grid [data-result="loss"] output,.summary-grid [data-result="loss"] small{color:#922323}#breakdown .loot-count{color:#636366;margin-top:8px}
 </style>
-<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="portal.css?v=3"><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"><body><script src="portal.js?v=3"></script><main>
+<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="portal.css?v=3"><body><script src="portal.js?v=6"></script><main>
 <header><h1>Фарм ОР с подпиской</h1><p class="muted">Средняя стоимость лута за выбранный период</p></header>
 <section aria-label="Настройки"><div class="prices" id="prices"></div><label class="settings">Количество пачек <select id="packs"></select></label>
 <div class="settings subscription-settings"><label for="subscription">Стоимость карты небожителя (голд)<input id="subscription" type="text" inputmode="numeric" maxlength="20" value="98"></label><label>Цена 1 голда (юаней)<input id="gold-rate" type="text" inputmode="numeric" maxlength="20" value="1 400 000"></label><label>Дней фарма за 30 дней подписки <select id="days"></select></label><p id="card-cost"></p></div>
@@ -70,7 +70,7 @@ function render() {
   const character = meteorLoot+greatLoot+runeLoot+stoneLoot;
   const pack = 9*character;
   const count = Number(packs.value);
-  let cards = '<article class="main-card"><h2>Это Владу</h2><small>1 персонаж · 5 сундуков с метеоритами и 2 с рунами и камнями в день</small>'+line('Метеориты (≈ '+format.format(meteorCount)+' шт.)',meteorLoot)+line('Великие метеориты (≈ '+format.format(greatCount)+' шт.)',greatLoot)+line('Камни божества ('+format.format(stoneCount)+' шт.)',stoneLoot)+line('Руны 4 уровня ('+format.format(runeCount)+' шт.)',runeLoot)+'<p class="total">'+money(character)+'</p></article>';
+  let cards = '<article class="main-card"><h2>Основной персонаж</h2><small>1 персонаж · 5 сундуков с метеоритами и 2 с рунами и камнями в день</small>'+line('Метеориты (≈ '+format.format(meteorCount)+' шт.)',meteorLoot)+line('Великие метеориты (≈ '+format.format(greatCount)+' шт.)',greatLoot)+line('Камни божества ('+format.format(stoneCount)+' шт.)',stoneLoot)+line('Руны 4 уровня ('+format.format(runeCount)+' шт.)',runeLoot)+'<p class="total">'+money(character)+'</p></article>';
   for (let n=1;n<=count;n++) {
     cards += '<article><h2>Пачка '+n+'</h2><small>9 персонажей · 45 сундуков с метеоритами и 18 с рунами и камнями в день</small>'+names.map(name=>line('Славик'+name+n,character)).join('')+'<p class="total">Итого по пачке · '+money(pack)+'</p>'+lootCount(9*meteorCount,9*greatCount,9*runeCount,9*stoneCount)+'</article>';
   }
@@ -89,8 +89,8 @@ function render() {
   document.querySelector('#result-card').dataset.result = ready ? net > 0 ? 'profit' : net < 0 ? 'loss' : 'even' : 'pending';
   document.querySelector('#verdict').textContent = !ready ? 'Введите все цены для сравнения' : net > 0 ? 'Фарм окупает карты' : net < 0 ? 'Фарм не окупает карты' : 'Фарм покрывает стоимость карт';
   document.querySelector('#breakdown').innerHTML =
-    line('Лут Влада',character)+line('Лут всех пачек',count*pack)+
-    line('Карта Влада',cardCost)+line('Карты твинов',9*count*cardCost)+
+    line('Лут основного персонажа',character)+line('Лут всех пачек',count*pack)+
+    line('Карта основного персонажа',cardCost)+line('Карты твинов',9*count*cardCost)+
     lootCount(characters*meteorCount,characters*greatCount,characters*runeCount,characters*stoneCount);
   const settings = Object.fromEntries([...document.querySelectorAll('input, select')].map(control=>[control.id,control.value]));
   try { PWStore.put(storageKey,JSON.stringify(settings)); } catch {}

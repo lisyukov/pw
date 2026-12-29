@@ -91,8 +91,8 @@ a.ts-item:focus-visible { outline:2px solid #7bbaff; outline-offset:3px; border-
  .ts-input,.ts-select { font-size:16px; }
 }
 @media(max-width:430px) { .ts-field { grid-template-columns:minmax(0,1fr) clamp(88px,28vw,112px); } .ts-table tr { gap:10px; padding:12px; } }
-</style><link rel="stylesheet" href="portal.css?v=3"><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"></head><body>
-<script src="portal.js?v=3"></script>
+</style><link rel="stylesheet" href="portal.css?v=3"></head><body>
+<script src="portal.js?v=6"></script>
 <div class="pw-page pw-page--terrace"><div class="ts-shell">
 <header class="ts-heading"><h1>Броня Террасы снов</h1><p>Выберите части брони и грейд.</p></header>
 <div class="ts-sync" role="status"><span id="terraceStatus">Загрузка параметров…</span><button class="ts-button" id="terraceRetry" type="button" hidden>Повторить</button></div>
@@ -192,7 +192,7 @@ a.ts-item:focus-visible { outline:2px solid #7bbaff; outline-offset:3px; border-
 <tr data-special="charms"><td><a class="ts-item" href="https://pwdatabase.ru/items/69143" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="ts-image" src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/69143.png" alt=""><span>Амулеты пяти закалок</span></a></td><td><span class="ts-col-label">Нужно</span><span data-cell="charmsNeed"></span></td><td><span class="ts-col-label">В наличии</span><input class="ts-input" data-terrace="charms" inputmode="numeric" aria-label="Амулеты в наличии"></td><td><span class="ts-col-label">Докупить</span><span data-cell="charmsMissing"></span></td><td><span class="ts-col-label">Цена</span><input class="ts-input" data-terrace="charmPrice" inputmode="numeric" aria-label="Цена амулета"></td><td><span class="ts-col-label">Стоимость</span><span data-cell="charmsCost"></span></td><td data-td-days><span class="ts-col-label">Фарм</span>—</td></tr>
 </tbody></table><div id="terraceEmpty" class="ts-note" hidden>Выберите хотя бы одну часть брони.</div></section>
 <div class="ts-bottom"><section class="ts-panel ts-farm"><h2>Срок фарма</h2><div id="terraceFarm" aria-live="polite"></div></section><section class="ts-panel"><h2>Стоимость</h2><div id="terraceBudget" aria-live="polite"></div></section></div>
-<div class="ts-footer"><button class="ts-button" id="terraceExport" type="button">Скачать копию</button><button class="ts-button" id="terraceReset" type="button">Сбросить параметры</button></div>
+<div class="ts-footer"><button class="ts-button" id="terraceReset" type="button">Сбросить параметры</button></div>
 <details class="ts-panel ts-details"><summary>Средний дроп в день</summary><p class="ts-note">Перья указаны в обычных единицах.</p><div class="ts-scroll"><table><thead><tr><th>Ресурс</th><th>Без подписки</th><th>Бонус подписки</th><th>Всего</th></tr></thead><tbody id="terraceDropAudit"></tbody></table></div></details>
 
 </main></div></div></div>
@@ -352,7 +352,7 @@ a.ts-item:focus-visible { outline:2px solid #7bbaff; outline-offset:3px; border-
     }
     document.getElementById('terraceRetry').addEventListener('click',()=>{
         if(!ready)return load();
-        if(conflict){if(confirm('Загрузить параметры из браузера и отменить ваши несохранённые изменения? При необходимости сначала скачайте JSON.'))load();}
+        if(conflict){if(confirm('Загрузить параметры из браузера и отменить ваши несохранённые изменения?'))load();}
         else flush();
     });
     window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue='';}});
@@ -362,7 +362,7 @@ a.ts-item:focus-visible { outline:2px solid #7bbaff; outline-offset:3px; border-
         if(el.tagName==='INPUT'&&el.type!=='checkbox'&&el.type!=='radio')el.addEventListener('blur',()=>{const v=state[el.dataset.terrace];el.value=v===null?'':nf.format(v);});
     });
     document.getElementById('terraceReset').addEventListener('click',()=>{if(!ready||!confirm('Сбросить параметры калькулятора брони ТС?'))return;state={...DEFAULTS};syncInputs();render();save();});
-    document.getElementById('terraceExport').addEventListener('click',()=>{if(!ready)return;const data={version:2,revision,parameters:state,result:calculateGrade(state)};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='terrace-armor.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+
     syncInputs();render();load();
 })();
 </script>

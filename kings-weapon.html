@@ -374,9 +374,9 @@
             }
         }
     </style>
-<link rel="stylesheet" href="portal.css?v=3"><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"></head>
+<link rel="stylesheet" href="portal.css?v=3"></head>
 
-<body><script src="portal.js?v=3"></script>
+<body><script src="portal.js?v=6"></script>
     <div class="pw-page pw-page--kings">
         <div class="kw-shell">
             <header class="kw-heading">
@@ -534,8 +534,7 @@
                 </aside>
                 <div>
                     <div class="kw-grades" id="kingsResults" aria-live="polite"></div>
-                    <div class="kw-footer"><button class="kw-button" type="button" id="kingsExport">Скачать
-                            JSON</button><button class="kw-button" type="button" id="kingsReset">Сбросить
+                    <div class="kw-footer"><button class="kw-button" type="button" id="kingsReset">Сбросить
                             параметры</button></div>
                     
                     
@@ -680,7 +679,7 @@
             }
             document.getElementById('kingsRetry').addEventListener('click', () => {
                 if (!ready) return load();
-                if (conflict) {if (confirm('Загрузить параметры из браузера и отменить ваши несохранённые изменения? При необходимости сначала скачайте JSON.')) load();}
+                if (conflict) {if (confirm('Загрузить параметры из браузера и отменить ваши несохранённые изменения?')) load();}
                 else flush();
             });
             window.addEventListener('beforeunload', e => {if (dirty || saving) {e.preventDefault(); e.returnValue = '';} });
@@ -691,7 +690,7 @@
             });
             document.getElementById('kingsResults').addEventListener('click', e => {if (!ready) return; const b = e.target.closest('[data-current]'); if (!b) return; const grade = number(b.dataset.current); state.current = state.current === grade ? 0 : grade; syncInputs(); render(); save();});
             document.getElementById('kingsReset').addEventListener('click', () => {if (!ready || !confirm('Сбросить параметры калькулятора нового оружия?')) return; state = {...DEFAULTS}; syncInputs(); render(); save();});
-            document.getElementById('kingsExport').addEventListener('click', () => {if (!ready) return; const data = {version: 2, revision, parameters: state, results: [1, 2, 3].map(g => calculateGrade(state, g))}; const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}); const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'kings-weapon.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);});
+
             syncInputs(); render(); load();
         })();
     </script>

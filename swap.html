@@ -7,28 +7,22 @@
     <meta name="color-scheme" content="light">
     <title>PW — калькулятор сборки и свапа</title>
     <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="portal.css?v=3"><link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"></head>
+<link rel="stylesheet" href="portal.css?v=3"></head>
 
 <body>
-    <script src="portal.js?v=3"></script><script src="items.js"></script>
+    <script src="portal.js?v=6"></script><script src="items.js"></script>
     <div class="pw-page pw-page--swap">
     <div class="container">
-        <div class="section-card" style="padding:12px 16px;margin-bottom:16px" role="status">
+        <div id="saveError" role="alert" hidden>
             
             <span id="saveStatus">Загрузка данных…</span>
             <button class="btn btn-small" id="retryLoad" hidden>Загрузить повторно</button>
             <button class="btn btn-small" id="retrySave" hidden>Повторить сохранение</button>
-            <button class="btn btn-small" id="exportJson">Скачать копию</button>
         </div>
         <div id="calculatorContent" inert>
         <header>
             <div class="header-copy">
                 <h1>Калькулятор сборки и свапа</h1>
-                <p>Посчитать, сколько денях надо на свап</p>
-            </div>
-            <div class="header-actions">
-                <button type="button" class="btn btn-primary" id="copyBtn">Скопировать итог</button>
-
             </div>
         </header>
 
@@ -84,8 +78,6 @@
                                     value="0"></label>
                             <label>Рублей за 1 голд<input id="rubPerGold" class="calc-input" inputmode="decimal"
                                     value="0"></label>
-                            <label>Рублей за 1 млн юаней<input id="rubPerMillion" class="calc-input" inputmode="decimal"
-                                    value="0"></label>
                         </div>
                     </div>
                 </section>
@@ -140,14 +132,11 @@
                     </div>
                     <div class="summary-row green"><span>В рублях через голд</span><strong id="rubGold">0 ₽</strong>
                     </div>
-                    <div class="summary-row green"><span>В рублях через юани</span><strong id="rubCoins">0 ₽</strong>
-                    </div>
                 </div>
                 
             </aside>
         </div>
 
-        <div class="footer">Все позиции и параметры сохраняются в этом браузере. В локальном поиске 264 предметов. Другие можно добавить вручную.</div>
     </div>
 
     <dialog class="dialog" id="materialDialog">
@@ -214,7 +203,7 @@
         (() => {
             'use strict';
 
-            const DEFAULTS = {materials: [], swap: [], rates: {coinsPerGold: 1400000, rubPerGold: 13.6, rubPerMillionCoins: 7}};
+            const DEFAULTS = {materials: [], swap: [], rates: {coinsPerGold: 1400000, rubPerGold: 13.6}};
             
             let revision = 0, ready = false, dirty = false, saving = false, conflict = false;
             let saveTimer, lastSaved = '', pendingCount = 0;
@@ -300,14 +289,15 @@
             }
 
             function status(message, failed = false) {
-                $('#saveStatus').textContent = message;
+                $('#saveError').hidden = !failed;
+                $('#saveStatus').textContent = failed ? message : '';
                 $('#saveStatus').style.color = failed ? 'var(--ios-red)' : 'var(--ios-text-secondary)';
             }
             function request(action,body){return PWStore.request(action,body,DEFAULTS)}
  async function loadState() {
                 try {
                     const saved = request('state');
-                    state = {materials: saved.materials.map(normalizeMaterial), swap: saved.swap.map(normalizeSwap), rates: saved.rates};
+                    state = {materials: saved.materials.map(normalizeMaterial), swap: saved.swap.map(normalizeSwap), rates: {coinsPerGold:saved.rates.coinsPerGold,rubPerGold:saved.rates.rubPerGold}};
                     revision = saved.revision;
                     lastSaved = JSON.stringify(state);
                     ready = true;
@@ -367,7 +357,7 @@
                 } catch (e) {
                     dirty = true;
                     conflict = Boolean(e.conflict);
-                    status(e.message + (conflict ? ' Скачайте JSON перед обновлением страницы.' : ' Изменения пока не сохранены.'), true);
+                    status(e.message + (conflict ? ' Обновите страницу для загрузки изменений.' : ' Изменения пока не сохранены.'), true);
                     $('#retrySave').hidden = conflict;
                 } finally {
                     saving = false;
@@ -377,13 +367,11 @@
             function syncRatesFromInputs() {
                 state.rates.coinsPerGold = Math.max(0, num($('#coinsPerGold').value));
                 state.rates.rubPerGold = Math.max(0, num($('#rubPerGold').value));
-                state.rates.rubPerMillionCoins = Math.max(0, num($('#rubPerMillion').value));
             }
 
             function syncRateInputs() {
                 $('#coinsPerGold').value = fmtInput(state.rates.coinsPerGold);
                 $('#rubPerGold').value = state.rates.rubPerGold;
-                $('#rubPerMillion').value = state.rates.rubPerMillionCoins;
             }
 
             function renderMaterials() {
@@ -462,7 +450,6 @@
                 syncRatesFromInputs();
                 const coinsPerGold = state.rates.coinsPerGold;
                 const rubPerGold = state.rates.rubPerGold;
-                const rubPerMillion = state.rates.rubPerMillionCoins;
 
                 let materialsCoins = 0;
                 let materialsGold = 0;
@@ -494,7 +481,6 @@
                 const grandTotal = materialsTotal + swapEquivalent;
                 const goldNeeded = coinsPerGold > 0 ? grandTotal / coinsPerGold : 0;
                 const rubViaGold = goldNeeded * rubPerGold;
-                const rubViaCoins = (grandTotal / 1000000) * rubPerMillion;
 
                 $('#materialsCoins').textContent = fmtCoins(materialsCoins);
                 $('#materialsGold').textContent = fmtGold(materialsGold);
@@ -505,9 +491,7 @@
                 $('#grandTotal').textContent = fmtCoins(grandTotal);
                 $('#goldNeeded').textContent = fmtGold(goldNeeded);
                 $('#rubGold').textContent = rubFmt.format(rubViaGold);
-                $('#rubCoins').textContent = rubFmt.format(rubViaCoins);
 
-                calculate.last = {materialsCoins, materialsGold, materialsTotal, swapCoins, swapGold, swapEquivalent, grandTotal, goldNeeded, rubViaGold, rubViaCoins};
                 saveState();
             }
 
@@ -568,34 +552,6 @@
                 calculate();
             }
 
-            async function copySummary() {
-                const x = calculate.last || {};
-                const text = [
-                    'PW — расчёт сборки и свапа',
-                    'Материалы, юани: ' + fmtCoins(x.materialsCoins || 0),
-                    'Материалы, голд: ' + fmtGold(x.materialsGold || 0),
-                    'Материалы, эквивалент: ' + fmtCoins(x.materialsTotal || 0),
-                    'Свап, юани: ' + fmtCoins(x.swapCoins || 0),
-                    'Свап, голд: ' + fmtGold(x.swapGold || 0),
-                    'Свап, эквивалент: ' + fmtCoins(x.swapEquivalent || 0),
-                    'Общий бюджет: ' + fmtCoins(x.grandTotal || 0),
-                    'Всего в голде: ' + fmtGold(x.goldNeeded || 0),
-                    'В рублях через голд: ' + rubFmt.format(x.rubViaGold || 0),
-                    'В рублях через юани: ' + rubFmt.format(x.rubViaCoins || 0)
-                ].join('\n');
-                try {
-                    await navigator.clipboard.writeText(text);
-                    toast('Итог скопирован');
-                } catch (e) {
-                    const ta = document.createElement('textarea');
-                    ta.value = text;
-                    document.body.appendChild(ta);
-                    ta.select();
-                    document.execCommand('copy');
-                    ta.remove();
-                    toast('Итог скопирован');
-                }
-            }
 
             loadState();
 
@@ -687,13 +643,7 @@
                 calculate();
             });
 
-            ['rubPerGold', 'rubPerMillion'].forEach(id => {
-                $('#' + id).addEventListener('input', () => {
-                    syncRatesFromInputs();
-                    rerenderSwapEquivalents();
-                    calculate();
-                });
-            });
+            $('#rubPerGold').addEventListener('input', calculate);
 
             $('#addMaterialBtn').addEventListener('click', () => openMaterialDialog());
             $('#addSwapBtn').addEventListener('click', () => openSwapDialog());
@@ -757,13 +707,6 @@
 
             $('#retryLoad').addEventListener('click', loadState);
             $('#retrySave').addEventListener('click', flushSave);
-            $('#exportJson').addEventListener('click', () => {
-                if (!ready) return;
-                const blob = new Blob([JSON.stringify({version: 4, revision, ...state}, null, 2)], {type: 'application/json'});
-                const url = URL.createObjectURL(blob), a = document.createElement('a');
-                a.href = url; a.download = 'pw-build.json'; a.click();
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
-            });
             window.addEventListener('beforeunload', e => {
                 if (dirty || saving) { e.preventDefault(); e.returnValue = ''; }
             });
@@ -811,7 +754,6 @@
             }
             bindSearch('material'); bindSearch('swap');
 
-            $('#copyBtn').addEventListener('click', copySummary);
 
         })();
     </script>
