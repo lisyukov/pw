@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Калькулятор камней</title>
     <link rel="stylesheet" href="style.css?v=20261028-header">
-<link rel="stylesheet" href="portal.css"></head>
+<link rel="stylesheet" href="portal.css?v=2"></head>
 <body>
-    <script src="portal.js"></script>
+    <script src="portal.js?v=2"></script>
     <div class="pw-page pw-page--stones">
     
     <div class="container">
@@ -1434,6 +1434,7 @@ function handleNumericInput(e) {
     
     if (value === '') {
         e.target.value = '';
+        if(e.target.classList.contains('price-input')) updateEfficiency(e.target.dataset.index,0);
         calculateRow(e.target.dataset.index);
         return;
     }
@@ -1461,9 +1462,10 @@ function handleNumericInput(e) {
 // Функция пересчета эффективности
 function updateEfficiency(index, newPrice) {
     const stone = stonesData[index];
-    const efficiencyElement = document.querySelector(`.efficiency-value[data-abs-points="${stone.abs_points}"]`);
+    const efficiencyElement = document.querySelector(`.price-input[data-index="${index}"]`).closest("tr").querySelector(".efficiency-value");
     
-    if (!efficiencyElement || newPrice === 0) return;
+    if (!efficiencyElement) return;
+    if (!newPrice) { efficiencyElement.textContent='—'; efficiencyElement.style.color='#636366'; return; }
     
     // Пересчитываем эффективность: abs_points / (price / 1000000)
     const newEfficiency = stone.abs_points / (newPrice / 1000000);
