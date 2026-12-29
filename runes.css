@@ -1,0 +1,46 @@
+#planner{max-width:1180px;font-size:14px;font-variant-numeric:tabular-nums}
+#planner article{max-width:none;min-width:0}
+#planner h2{margin:0;font-size:18px}
+.line,.choices,#result,#result>div,#planner button,.line label{display:flex;align-items:center;gap:10px}
+.line,#result{justify-content:space-between;flex-wrap:wrap}
+#planner button,#planner input{border:1px solid #e3e4eb;border-radius:9px;font:inherit;background:#f5f5f9;color:#242429;padding:8px;min-height:38px}
+#planner input{width:110px;text-align:right;appearance:textfield}
+#planner input::-webkit-inner-spin-button{appearance:none}
+#planner input:invalid{border-color:#dc3d42}
+#planner button{cursor:pointer;justify-content:center;font-weight:550}
+#planner button:hover{border-color:#78b7ff}
+#planner button[aria-pressed=true]{color:#0566cd;background:#edf6ff;border-color:#007aff;box-shadow:inset 0 0 0 1px #007aff}
+#planner #reset{color:#086bcf;font-size:13px}
+.choices{display:grid;grid-template-columns:repeat(5,1fr);margin:16px 0}
+#levels{grid-template-columns:repeat(11,1fr);gap:6px}
+#levels button{flex-direction:column;gap:5px;font-size:13px}
+.gem{position:relative;display:inline-grid;place-items:center;vertical-align:middle;background:var(--tint);color:white;width:32px;height:32px;border-radius:6px;overflow:hidden;font-weight:700;flex:none}
+.gem img{position:absolute;width:100%;height:100%;inset:0}
+#result{background:#edf6ff;border-radius:10px;padding:16px;color:#455570;font-size:13px}
+#result b{font-size:18px;color:#0665c6}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#planner p{margin:10px 0;color:#60626d}
+#planner table{width:100%;border-collapse:collapse;font-size:14px}
+#planner th,#planner td{padding:5px 9px;text-align:right;border-bottom:1px solid #e6e6ef;height:50px}
+#planner th{font-size:13px;color:#636574;background:#f5f5fa;height:38px;font-weight:500}
+#planner :is(td,th):first-child{text-align:left}
+#planner td .gem{margin-right:10px}
+#planner td:last-child{color:#0665c6;font-weight:600}
+#planner summary{cursor:pointer;font-size:17px;font-weight:600}
+.scroll{overflow:auto}
+#odds{white-space:nowrap}
+#planner #odds td:last-child{color:inherit;font-weight:400}
+@media(max-width:940px){
+#levels{grid-template-columns:repeat(6,1fr)}
+#colors button{flex-direction:column;font-size:12px}
+.split{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:600px){
+#colors{grid-template-columns:repeat(3,1fr);gap:6px}
+#colors button,#levels button{font-size:12px;padding:6px 1px}
+#levels{grid-template-columns:repeat(4,1fr)}
+#planner input{width:88px}
+#planner td,#planner th{padding:4px}
+#result b{font-size:16px}
+#planner .line{gap:6px}
+}
