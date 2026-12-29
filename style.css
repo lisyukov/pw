@@ -1,7 +1,7 @@
 /* Perfect World: one stylesheet for all pages.
    Site header: .pw-site-header. Page rules: .pw-page--<name>.
    Calculator scripts, data and formulas are not part of this stylesheet. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 
 
 :root {
