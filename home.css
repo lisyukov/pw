@@ -1,0 +1,38 @@
+/* Homepage component: the three layout variants reuse the same data and cards. */
+.hub .home-layout{width:94%;max-width:1392px}
+.home-layout .promo-panel{min-width:0;background:#fff;border-radius:12px;box-shadow:0 2px 10px #0000000d;padding:18px 22px;margin-top:16px}
+.home-layout .promo-panel h2{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.35;margin:0 0 13px;color:#242429}
+.promo-panel h2 svg{width:24px;height:24px;color:#0876db;flex:none}
+.promo-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.promo-code{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border:1px solid #e6e9ef;border-radius:10px;background:#f7f9fc;min-width:0}
+.promo-code-text{min-width:0}
+.promo-code strong{font:700 15px/1.35 Inter,system-ui,sans-serif;letter-spacing:.015em;overflow-wrap:anywhere;display:block;color:#22252a;user-select:all}
+.promo-code time{font-size:12px;color:#686e79;display:block;margin-top:4px;line-height:1.35}
+.copy-promo{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border:0;border-radius:8px;color:#0068cd;background:#e8f3ff;font:600 12px/1.2 Inter,system-ui,sans-serif;padding:9px 10px;cursor:pointer;white-space:nowrap;flex:none}
+.copy-promo svg{height:16px;width:16px;flex:none}
+.copy-promo:hover{background:#dcecff}
+.copy-promo.copied{color:#087d4b;background:#e0f6ea}
+#promoStatus{font-size:13px;margin:10px 0 0;color:#626974}
+.home-layout[data-home-layout=side]{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 20px;align-items:start}
+[data-home-layout=side] .catalog-head{grid-column:1;grid-row:1}
+[data-home-layout=side] .promo-panel{grid-column:2;grid-row:1 / span 3;margin:0;position:sticky;top:18px;padding:20px}
+[data-home-layout=side] .promo-list{grid-template-columns:1fr;gap:10px}
+[data-home-layout=side] #portalHome{grid-column:1;grid-row:2}
+[data-home-layout=side] #portalHome .catalog{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-home-layout=side] #portalHome [data-group=guides] .catalog,[data-home-layout=side] #portalHome [data-group=tools] .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-home-layout=side] .promo-code{display:block;padding:14px}
+[data-home-layout=side] .copy-promo{width:100%;margin-top:12px}
+.home-layout[data-home-layout=hero]{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:0;align-items:stretch}
+[data-home-layout=hero] .catalog-head{grid-column:1;grid-row:1;background:linear-gradient(130deg,#fff,#edf5ff);border-radius:14px 0 0 14px;box-shadow:none;padding:30px;align-content:center;justify-content:start;flex-direction:column;align-items:flex-start;gap:20px}
+[data-home-layout=hero] .catalog-head h1{font-size:30px}
+[data-home-layout=hero] #pwSearch{width:100%;max-width:360px;background:#fff}
+[data-home-layout=hero] .promo-panel{grid-column:2;grid-row:1;border-radius:0 14px 14px 0;margin:0;box-shadow:none;padding:22px 24px;background:#fff}
+[data-home-layout=hero] .promo-list{grid-template-columns:1fr;gap:8px}
+[data-home-layout=hero] .promo-code{background:#f8faff;padding:10px 13px}
+[data-home-layout=hero] .promo-code-text{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px}
+[data-home-layout=hero] .promo-code time{margin:0}
+[data-home-layout=hero] #portalHome,[data-home-layout=hero] #noMatch,[data-home-layout=side] #noMatch{grid-column:1/-1}
+[data-home-layout=hero] .hub h2{font-size:19px}
+@media(max-width:1130px){.promo-list{grid-template-columns:1fr}.promo-code{padding:10px 12px}[data-home-layout=side] #portalHome .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.home-layout[data-home-layout=side],.home-layout[data-home-layout=hero]{display:block}[data-home-layout=side] .promo-panel,[data-home-layout=hero] .promo-panel{margin-top:16px;position:static;border-radius:12px}[data-home-layout=hero] .catalog-head{border-radius:12px;padding:20px}[data-home-layout=side] .promo-code{display:flex}[data-home-layout=side] .copy-promo{width:auto;margin:0}}
+@media(max-width:680px){.home-layout .promo-panel{padding:16px}.promo-code strong{font-size:14px}.copy-promo{font-size:12px}[data-home-layout=side] #portalHome .catalog,[data-home-layout=side] #portalHome [data-group=guides] .catalog,[data-home-layout=side] #portalHome [data-group=tools] .catalog{grid-template-columns:1fr}[data-home-layout=hero] .catalog-head h1{font-size:24px}[data-home-layout=hero] .promo-code-text{display:block}[data-home-layout=hero] .promo-code time{margin-top:4px}}
