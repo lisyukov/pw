@@ -71,8 +71,14 @@
     }
     status.textContent = '';
     status.hidden = true;
-    panel.hidden = active.length === 0;
+    updateVisibility();
   }
+  // The navigation uses hash routes for the other catalog sections.
+  function updateVisibility() {
+    const otherSection = ['#calc', '#guides', '#tools'].includes(location.hash);
+    panel.hidden = otherSection || list.children.length === 0;
+  }
+  window.addEventListener('hashchange', updateVisibility);
   fetch('promocodes.json', {cache:'no-cache'})
     .then(r => {if(!r.ok) throw Error('Не удалось загрузить список');return r.json()})
     .then(data => {if(!Array.isArray(data)) throw Error('Неверный формат');codes = data;display(codes)})
@@ -80,6 +86,6 @@
   // Recheck the date if a page remains open across midnight in Moscow.
   function updateDate() {if(codes && today() !== renderedDay) display(codes)}
   document.addEventListener('visibilitychange', () => {if(!document.hidden) updateDate()});
-  window.addEventListener('pageshow', updateDate);
+  window.addEventListener('pageshow', () => {updateDate();updateVisibility()});
   setInterval(updateDate, 60000);
 })();
