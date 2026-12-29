@@ -1,8 +1,10 @@
 (() => {
   'use strict';
+  const panel = document.querySelector('.promo-panel');
   const list = document.getElementById('promoList');
   const status = document.getElementById('promoStatus');
-  if (!list || !status) return;
+  if (!panel || !list || !status) return;
+  let codes = null, renderedDay = '';
   const zone = 'Europe/Moscow';
   const dateFormat = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
   const validDate = date => /^\d{4}-\d{2}-\d{2}$/.test(date) &&
@@ -42,6 +44,7 @@
   }
   function display(promos) {
     const now = today();
+    renderedDay = now;
     const active = promos.filter(p => p && typeof p.code === 'string' && p.code.trim() && typeof p.expires === 'string' && validDate(p.expires) && p.expires >= now)
       .sort((a,b) => a.expires.localeCompare(b.expires));
     list.replaceChildren();
@@ -66,11 +69,17 @@
       card.append(text,button);
       list.append(card);
     }
-    status.textContent = active.length ? '' : 'Сейчас нет действующих промокодов.';
-    status.hidden = active.length > 0;
+    status.textContent = '';
+    status.hidden = true;
+    panel.hidden = active.length === 0;
   }
   fetch('promocodes.json', {cache:'no-cache'})
     .then(r => {if(!r.ok) throw Error('Не удалось загрузить список');return r.json()})
-    .then(data => {if(!Array.isArray(data)) throw Error('Неверный формат');display(data)})
-    .catch(() => {status.textContent = 'Не удалось загрузить промокоды. Обновите страницу.';status.hidden=false});
+    .then(data => {if(!Array.isArray(data)) throw Error('Неверный формат');codes = data;display(codes)})
+    .catch(err => {panel.hidden = true;console.warn('Не удалось загрузить промокоды:',err)});
+  // Recheck the date if a page remains open across midnight in Moscow.
+  function updateDate() {if(codes && today() !== renderedDay) display(codes)}
+  document.addEventListener('visibilitychange', () => {if(!document.hidden) updateDate()});
+  window.addEventListener('pageshow', updateDate);
+  setInterval(updateDate, 60000);
 })();
