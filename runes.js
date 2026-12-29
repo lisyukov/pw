@@ -22,7 +22,7 @@ const stock=types.map((_,c)=>Array.from({length:12},(_,l)=>
 const save=()=>store.put(key,JSON.stringify({color,target,qty,stock}));
 const icon=(l,c=color)=>{
  const [,base,tint]=types[c];
- return '<span class="gem" style="--tint:'+tint+'">'+l+(l<=10?'<img alt="" referrerpolicy="no-referrer" src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/'+(base+l-1)+'.png">':'')+'</span>';
+ return '<span class="gem" style="--tint:'+tint+'">'+l+'<img alt="" referrerpolicy="no-referrer" src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/'+(base+Math.min(l,10)-1)+'.png"></span>';
 };
 $('planner').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 $('qty').value=qty;
@@ -54,11 +54,15 @@ function calculate(){
   $('options').rows[target-l-1].cells[1].textContent=valid?fmt(total):'—';
   $('stock').rows[target-l-1].cells[2].textContent=ok?fmt(need):'—';
  }
+ // Учтём и полные комплекты из младших рун, оставшиеся после вычета запасов.
+ const unit=target>4?4:1;
+ const perUnit=costs.slice(1,unit).reduce((a,b)=>a*b,1);
+ const remaining=Math.ceil(need/perUnit);
  const k=costs[target-1];
  $('result').innerHTML=!valid?'Укажи целое количество от 1 до 9 999.':!ok?'Запасы должны быть целыми числами от 0 до 999 999 999.':
  '<div>'+icon(target)+'<div><b>'+types[color][0]+' руна '+target+' ур. × '+fmt(qty)+'</b><br>На каждую — 1 основная + '+(k-1)+' на улучшение</div></div>'+
  '<div><div>С нуля, '+(target-1)+' ур.<br><b>'+fmt(qty*k)+' шт.</b></div></div>'+
- '<div><div>Осталось собрать<br><b>'+(need?fmt(need)+' шт. 1-го ур.':'Запасов хватает')+'</b></div></div>';
+ '<div><div>Осталось собрать<br><b>'+(remaining?fmt(remaining)+' шт. '+unit+'-го ур.':'Запасов хватает')+'</b></div></div>';
 }
 $('colors').onclick=e=>{const b=e.target.closest('button');if(b){color=+b.dataset.c;render();save()}};
 $('levels').onclick=e=>{const b=e.target.closest('button');if(b){target=+b.dataset.l;render();save()}};
