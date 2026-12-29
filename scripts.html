@@ -1,4 +1,7 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Скрипты · Мир PW</title><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="portal.css?v=3"></head><body class="hub"><script src="portal.js?v=6"></script><main><h1>Библиотека скриптов</h1><p>Скрипты запускаются отдельно на игровом сайте. Ознакомьтесь с кодом и правилами игры перед использованием.</p><article><strong>Автооткрытие коллекции</strong><p>Пользовательский скрипт для страницы коллекции PW Online.</p><a class="action" download href="collection.user.js">Скачать collection.user.js</a><button class="action" onclick="copyCode(this)">Копировать код</button><details><summary>Посмотреть код</summary><pre>// ==UserScript==
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Скрипты · Мир PW</title><link rel="stylesheet" href="style.css?v=5f84e2d42a"><link rel="stylesheet" href="portal.css?v=3">
+<script defer src="portal.js?v=7f75c2cf54"></script>
+<script defer src="scripts.js?v=059974633a"></script>
+</head><body class="hub"><main><h1>Библиотека скриптов</h1><p>Скрипты запускаются отдельно на игровом сайте. Ознакомьтесь с кодом и правилами игры перед использованием.</p><article><strong>Автооткрытие коллекции</strong><p>Пользовательский скрипт для страницы коллекции PW Online.</p><a class="action" download href="collection.user.js">Скачать collection.user.js</a><button class="action" onclick="copyCode(this)">Копировать код</button><details><summary>Посмотреть код</summary><pre>// ==UserScript==
 // @name         PW collection bot
 // @namespace    http://tampermonkey.net/
 // @version      2024-09-11
@@ -277,4 +280,4 @@ checkboxes.forEach(checkbox =&gt; {
     // checkbox.disabled = false;
 });
 
-console.log(`Активировано ${checkboxes.length} чекбоксов (включая заблокированные)`);</pre></details></article><script>async function copyCode(b){let p=b.parentNode.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Скопировано'}catch{p.parentNode.open=true;getSelection().selectAllChildren(p);b.textContent='Нажмите Ctrl+C'}}</script></main></body></html>
+console.log(`Активировано ${checkboxes.length} чекбоксов (включая заблокированные)`);</pre></details></article></main></body></html>

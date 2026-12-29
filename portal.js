@@ -1,15 +1,8 @@
 (()=>{
 'use strict';
-// The UI uses system fonts until Inter is available.
-window.addEventListener('load',()=>{
- const font=document.createElement('link');
- font.rel='stylesheet';
- font.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap';
- document.head.append(font);
-},{once:true});
 const pages={
  calc:['Калькуляторы',['terrace-armor','Броня Террасы снов','Ресурсы, закалка перьев и срок фарма'],['kings-weapon','Заоблачные короли','Материалы и стоимость грейдов оружия'],['night-weapon','Оружие вечной ночи','Запасы, расходы и время до цели'],['star-disk','Звёздная удача','Расход метеоритов для звёздного диска'],['stones','Камни','Стоимость поглощения и эффективность'],['runes','Руны','Улучшение до 12-го уровня с учётом запасов'],['or_calc','Фарм ОР с подпиской','Средняя стоимость добычи за период']],
- guides:['Гайды',['moyan','Гора Моян','Механики четырёх боссов и действия группы'],['vostok4','Восток‑4','Отблески и сундуки с отметками на маршруте']],
+ guides:['Гайды',['moyan','Гора Моян','Механики и прохождение четырёх боссов'],['vostok4','Восток‑4','Отблески и сундуки с отметками на маршруте']],
  tools:['Инструменты',['swap','Сборка и свап','Материалы, снаряжение и курсы валют'],['scripts','Библиотека скриптов','Код и файлы для ручной установки']]
 };
 const current=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';

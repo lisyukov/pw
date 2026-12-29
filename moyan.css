@@ -1,0 +1,15 @@
+#mountain{max-width:1180px}
+#mountain nav{display:flex;flex-wrap:wrap;gap:12px}
+#mountain a{color:#0668cc;text-decoration:none}
+#mountain a:hover{text-decoration:underline}
+.bosses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+#mountain article{padding:0;overflow:hidden;margin:0;scroll-margin-top:12px}
+#mountain article:target{outline:2px solid #007aff}
+#mountain img{width:100%;height:clamp(140px,16vw,210px);object-fit:cover;display:block;object-position:center 38%}
+#mountain h2{margin:18px 20px 10px}
+#mountain h2 span{color:#076bce;margin-right:10px}
+#mountain ul{padding:0 22px 0 38px;margin:0 0 18px;font-size:15px}
+#mountain li{margin:8px 0}
+#mountain li::marker{color:#007aff}
+#mountain footer{font-size:13px;color:#535963}
+@media(max-width:740px){.bosses{grid-template-columns:1fr}#mountain img{height:170px}}

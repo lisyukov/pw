@@ -22,7 +22,7 @@ const stock=types.map((_,c)=>Array.from({length:12},(_,l)=>
 const save=()=>store.put(key,JSON.stringify({color,target,qty,stock}));
 const icon=(l,c=color)=>{
  const [,base,tint]=types[c];
- return '<span class="gem" style="--tint:'+tint+'">'+l+'<img alt="" referrerpolicy="no-referrer" src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/'+(base+Math.min(l,10)-1)+'.png"></span>';
+ return '<span class="gem" style="--tint:'+tint+'">'+l+'<img alt="" referrerpolicy="no-referrer" src="assets/icons/'+(base+Math.min(l,10)-1)+'.png"></span>';
 };
 $('planner').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 $('qty').value=qty;

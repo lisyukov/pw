@@ -1,0 +1,1 @@
+async function copyCode(b){let p=b.parentNode.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Скопировано'}catch{p.parentNode.open=true;getSelection().selectAllChildren(p);b.textContent='Нажмите Ctrl+C'}}
