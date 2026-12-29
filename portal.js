@@ -51,6 +51,89 @@ if(home){
  for(const section of home.children){section.dataset.group=section.id;section.removeAttribute('id')}
 }
 selectGroup();
+// Warm up calculator documents and dependencies using the normal HTTP cache.
+const calculatorPages=new Set([...pages.calc.slice(1).map(p=>p[0]),'swap']);
+const siteRoot=new URL('.',location.href);
+const warmPrefix=prefix+'prefetch:';
+const warmJobs=new Map(),warmFiles=new Map();
+const usedResources=new Set([...document.querySelectorAll('script[src],link[rel="stylesheet"][href]')].map(el=>el.src||el.href));
+const saveData=()=>{const c=navigator.connection;return c?.saveData||/^(slow-)?2g$/.test(c?.effectiveType||'')};
+function localURL(value,base=siteRoot){
+ try{
+  const u=new URL(value,base);
+  if(u.origin===siteRoot.origin&&u.pathname.startsWith(siteRoot.pathname))return u.href;
+ }catch{}
+ return null;
+}
+function warmFile(url){
+ if(!url||usedResources.has(url))return Promise.resolve(true);
+ if(!warmFiles.has(url)){
+  warmFiles.set(url,fetch(url,{credentials:'same-origin',cache:'default',priority:'low'})
+   .then(async r=>{if(!r.ok)return false;await r.arrayBuffer();return true})
+   .catch(()=>false));
+ }
+ return warmFiles.get(url);
+}
+function lastWarm(id){
+ try{return Number(sessionStorage.getItem(warmPrefix+id))||0}catch{return 0}
+}
+function warmPage(id){
+ if(!calculatorPages.has(id)||id===current||Date.now()-lastWarm(id)<5*60*1000)return Promise.resolve([]);
+ if(warmJobs.has(id))return warmJobs.get(id);
+ const url=localURL(id+'.html');
+ const job=(async()=>{
+  try{
+   const r=await fetch(url,{credentials:'same-origin',cache:'default',priority:'low'});
+   if(!r.ok)return [];
+   // Template markup is inert: no scripts execute and images do not load here.
+   const template=document.createElement('template');
+   template.innerHTML=await r.text();
+   const files=[...template.content.querySelectorAll('script[src],link[rel="stylesheet"][href]')].map(el=>localURL(el.getAttribute('src')||el.getAttribute('href'),url)).filter(Boolean);
+   const completed=await Promise.all(files.map(warmFile));
+   if(completed.every(Boolean))try{sessionStorage.setItem(warmPrefix+id,String(Date.now()))}catch{}
+   const images=[...template.content.querySelectorAll('img[src]')].map(el=>localURL(el.getAttribute('src'),url)).filter(Boolean);
+   // These two calculators build their item icons from local data after parsing.
+   const dynamicIcons=id==='runes'?Array.from({length:50},(_,i)=>52175+i):id==='or_calc'?[47494,75379,79068,54335]:[];
+   return images.concat(dynamicIcons.map(n=>localURL('assets/icons/'+n+'.png')));
+  }catch{return []}
+ })();
+ warmJobs.set(id,job);
+ return job;
+}
+const idle=fn=>typeof requestIdleCallback==='function'?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,300);
+let warming=false;
+async function warmCalculators(){
+ if(warming||saveData()||document.hidden)return;
+ warming=true;
+ const queue=[...calculatorPages].filter(id=>id!==current);
+ const images=new Set();
+ // Two documents at a time; critical CSS and JS before image requests.
+ await Promise.all(Array.from({length:2},async()=>{
+  while(queue.length&&!document.hidden&&!saveData()){
+   for(const url of await warmPage(queue.shift()))images.add(url);
+  }
+ }));
+ // Images are non-blocking and come last.
+ const remaining=[...images];
+ await Promise.all(Array.from({length:3},async()=>{
+  while(remaining.length&&!document.hidden&&!saveData())await warmFile(remaining.shift());
+ }));
+ warming=false;
+}
+if(home){
+ // Start warming the chosen calculator as soon as the user points or tabs to it.
+ const intent=e=>{
+  const a=e.target.closest?.('a[href]');if(!a||saveData())return;
+  const id=new URL(a.href).pathname.split('/').pop().replace(/\.html$/,'');
+  if(calculatorPages.has(id))void warmPage(id);
+ };
+ home.addEventListener('pointerover',intent);
+ home.addEventListener('focusin',intent);
+ home.addEventListener('pointerdown',intent);
+}
+window.addEventListener('load',()=>idle(warmCalculators),{once:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)idle(warmCalculators)});
+
 const storageKey=prefix+current;
 let memory={};
 function warning(){
