@@ -1,0 +1,26 @@
+.portal,.portal *{box-sizing:border-box;font:500 15px/1.35 system-ui,sans-serif;letter-spacing:normal}
+.portal{display:block;width:100%;margin:0 auto;background:#fffefa;border-bottom:1px solid #dce5df;color:#23483f;position:relative;z-index:5}
+.portal>div{max-width:1220px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:26px}
+.portal a{color:#295347;text-decoration:none;padding:9px 10px;border-radius:8px;white-space:nowrap;display:inline-flex;align-items:center}
+.portal .word{font: bold 22px Georgia,serif;padding:0;gap:10px}
+.portal img{width:63px;height:48px;object-fit:contain}
+.portal nav{display:flex;gap:4px;overflow:auto;margin:0;padding:0;background:none;width:auto}
+.portal .personal{margin-left:auto;border:1px solid #b5c8bb}
+.portal a:hover,.portal .selected{background:#e8f0e9}
+#storageWarning{padding:10px;background:#ffe4b9;color:#6b3107;text-align:center}
+body.hub{margin:0;background:#f5f6ef;color:#214239;font:16px/1.55 system-ui,sans-serif}
+.hub main{width:min(1160px,92%);margin:28px auto 60px}
+.hub h1,.hub h2{font:normal clamp(30px,4vw,48px)/1.1 Georgia,serif;margin:0 0 15px}
+.hub h2{font-size:30px}
+.hub section{margin-top:32px;scroll-margin-top:16px}
+.hub .painting{padding:clamp(24px,5vw,65px);background:linear-gradient(90deg,#f9f6eafa 5%,#f9f6eae8 38%,#f9f6ea16 80%),url(assets/hero.jpg) center 46%/cover;border-radius:18px;border:1px solid #dddcc9}
+.hub .painting p{max-width:430px;margin:12px 0 0;color:#355347}
+.hub .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.hub .catalog a,.hub article{display:block;text-decoration:none;padding:23px;background:#fffefa;border:1px solid #d8e1d7;border-radius:13px;color:inherit}
+.hub .catalog a:hover{border-color:#a58955;box-shadow:0 4px 16px #274d3910}
+.hub strong{display:block;font: bold 21px Georgia,serif;margin-bottom:8px}
+.hub .catalog span,.hub p{color:#4b625b}
+.hub .action{cursor:pointer;display:inline-block;font:inherit;padding:10px 16px;margin:4px 8px 4px 0;border-radius:8px;background:#235849;color:white;text-decoration:none;border:none}
+.hub pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#f0f3ed;padding:14px}
+.hub article{margin-top:18px;max-width:850px}
+@media(max-width:670px){.portal>div{padding:8px 12px;gap:5px;flex-wrap:wrap}.portal nav{order:3;flex:1 0 100%;justify-content:space-between}.portal a{font-size:13px;padding:8px 5px}.portal img{height:34px;width:48px}.hub .painting{background-image:linear-gradient(90deg,#faf7ebfc,#faf7ebba),url(assets/hero.jpg)}}

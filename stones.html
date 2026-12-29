@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор камней</title>
+    <link rel="stylesheet" href="style.css?v=20261028-header">
+<link rel="stylesheet" href="portal.css"></head>
+<body>
+    <script src="portal.js"></script>
+    <div class="pw-page pw-page--stones">
+    
+    <div class="container">
+        <header>
+            
+            <h1>Калькулятор камней</h1>
+
+        </header>
+        
+        <main>
+            <div class="calculator-wrapper">
+                <table class="calc-table">
+                    <thead>
+                        <tr>
+                            <th>Выберите камень</th>
+                            <th>Эффективность</th>
+                            <th>Цена камня</th>
+                            <th>Количество камней</th>
+                            <th>Ожидаемое кол-во абсолютов</th>
+                            <th>Суммарная цена камней</th>
+                            <th>Цена за 1 абсолют</th>
+                            <th>Серебра на создание</th>
+                            <th>Цена за 1 с серой</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stonesList">
+                                                <tr data-stone-index="0">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/21377" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Алмазная броня">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/21377.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Алмазная броня</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="14.32664756447"
+                                    data-abs-points="100"
+                                    style="color: rgb(129, 220, 0)">
+                                    14.33                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="0"
+                                       value="6 980 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="0"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="0">0.00</td>
+                            <td class="total-price" data-index="0">0</td>
+                            <td class="price-per-abs" data-index="0">0</td>
+                            <td class="silver-cost" data-index="0">0</td>
+                            <td class="price-with-silver" data-index="0">0</td>
+                        </tr>
+                                                <tr data-stone-index="1">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/38153" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень светлого духа">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/38153.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень светлого духа</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="16.666666666667"
+                                    data-abs-points="300"
+                                    style="color: rgb(64, 220, 0)">
+                                    16.67                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="1"
+                                       value="18 000 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="1"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="1">0.00</td>
+                            <td class="total-price" data-index="1">0</td>
+                            <td class="price-per-abs" data-index="1">0</td>
+                            <td class="silver-cost" data-index="1">0</td>
+                            <td class="price-with-silver" data-index="1">0</td>
+                        </tr>
+                                                <tr data-stone-index="2">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/38154" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень Ракшаса">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/38154.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень Ракшаса</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="14.1065830721"
+                                    data-abs-points="900"
+                                    style="color: rgb(135, 220, 0)">
+                                    14.11                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="2"
+                                       value="63 800 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="2"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="2">0.00</td>
+                            <td class="total-price" data-index="2">0</td>
+                            <td class="price-per-abs" data-index="2">0</td>
+                            <td class="silver-cost" data-index="2">0</td>
+                            <td class="price-with-silver" data-index="2">0</td>
+                        </tr>
+                                                <tr data-stone-index="3">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/21378" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Каменная броня">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/21378.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Каменная броня</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="10.13024602026"
+                                    data-abs-points="70"
+                                    style="color: rgb(220, 196, 0)">
+                                    10.13                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="3"
+                                       value="6 910 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="3"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="3">0.00</td>
+                            <td class="total-price" data-index="3">0</td>
+                            <td class="price-per-abs" data-index="3">0</td>
+                            <td class="silver-cost" data-index="3">0</td>
+                            <td class="price-with-silver" data-index="3">0</td>
+                        </tr>
+                                                <tr data-stone-index="4">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/25154" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень лагеря">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/25154.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень лагеря</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="10.344827586207"
+                                    data-abs-points="210"
+                                    style="color: rgb(220, 202, 0)">
+                                    10.34                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="4"
+                                       value="20 300 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="4"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="4">0.00</td>
+                            <td class="total-price" data-index="4">0</td>
+                            <td class="price-per-abs" data-index="4">0</td>
+                            <td class="silver-cost" data-index="4">0</td>
+                            <td class="price-with-silver" data-index="4">0</td>
+                        </tr>
+                                                <tr data-stone-index="5">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/38155" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень Цзин Юэ">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/38155.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень Цзин Юэ</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="9.7072419106317"
+                                    data-abs-points="630"
+                                    style="color: rgb(220, 184, 0)">
+                                    9.71                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="5"
+                                       value="64 900 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="5"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="5">0.00</td>
+                            <td class="total-price" data-index="5">0</td>
+                            <td class="price-per-abs" data-index="5">0</td>
+                            <td class="silver-cost" data-index="5">0</td>
+                            <td class="price-with-silver" data-index="5">0</td>
+                        </tr>
+                                                <tr data-stone-index="6">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/2004" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Ледяной камень">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/2004.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Ледяной камень</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="18.518518518519"
+                                    data-abs-points="10"
+                                    style="color: rgb(13, 220, 0)">
+                                    18.52                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="6"
+                                       value="540 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="6"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="6">0.00</td>
+                            <td class="total-price" data-index="6">0</td>
+                            <td class="price-per-abs" data-index="6">0</td>
+                            <td class="silver-cost" data-index="6">0</td>
+                            <td class="price-with-silver" data-index="6">0</td>
+                        </tr>
+                                                <tr data-stone-index="7">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/2003" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень &#039;Голубая звезда&#039;">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/2003.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень &#039;Голубая звезда&#039;</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="3.3333333333333"
+                                    data-abs-points="30"
+                                    style="color: rgb(220, 9, 0)">
+                                    3.33                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="7"
+                                       value="9 000 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="7"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="7">0.00</td>
+                            <td class="total-price" data-index="7">0</td>
+                            <td class="price-per-abs" data-index="7">0</td>
+                            <td class="silver-cost" data-index="7">0</td>
+                            <td class="price-with-silver" data-index="7">0</td>
+                        </tr>
+                                                <tr data-stone-index="8">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/2000" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень &#039;Жар дракона&#039;">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/2000.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень &#039;Жар дракона&#039;</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="15.625"
+                                    data-abs-points="50"
+                                    style="color: rgb(93, 220, 0)">
+                                    15.63                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="8"
+                                       value="3 200 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="8"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="8">0.00</td>
+                            <td class="total-price" data-index="8">0</td>
+                            <td class="price-per-abs" data-index="8">0</td>
+                            <td class="silver-cost" data-index="8">0</td>
+                            <td class="price-with-silver" data-index="8">0</td>
+                        </tr>
+                                                <tr data-stone-index="9">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/58680" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень &#039;Сердце дракона&#039;">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/58680.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень &#039;Сердце дракона&#039;</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="12.096774193548"
+                                    data-abs-points="150"
+                                    style="color: rgb(190, 220, 0)">
+                                    12.10                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="9"
+                                       value="12 400 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="9"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="9">0.00</td>
+                            <td class="total-price" data-index="9">0</td>
+                            <td class="price-per-abs" data-index="9">0</td>
+                            <td class="silver-cost" data-index="9">0</td>
+                            <td class="price-with-silver" data-index="9">0</td>
+                        </tr>
+                                                <tr data-stone-index="10">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/58682" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень Тайхао">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/58682.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень Тайхао</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="18.181818181818"
+                                    data-abs-points="40"
+                                    style="color: rgb(23, 220, 0)">
+                                    18.18                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="10"
+                                       value="2 200 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="10"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="10">0.00</td>
+                            <td class="total-price" data-index="10">0</td>
+                            <td class="price-per-abs" data-index="10">0</td>
+                            <td class="silver-cost" data-index="10">0</td>
+                            <td class="price-with-silver" data-index="10">0</td>
+                        </tr>
+                                                <tr data-stone-index="11">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/58683" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень Хуасюй">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/58683.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень Хуасюй</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="12.903225806452"
+                                    data-abs-points="120"
+                                    style="color: rgb(168, 220, 0)">
+                                    12.90                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="11"
+                                       value="9 300 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="11"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="11">0.00</td>
+                            <td class="total-price" data-index="11">0</td>
+                            <td class="price-per-abs" data-index="11">0</td>
+                            <td class="silver-cost" data-index="11">0</td>
+                            <td class="price-with-silver" data-index="11">0</td>
+                        </tr>
+                                                <tr data-stone-index="12">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/58684" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень Фу Си">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/58684.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень Фу Си</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="17.391304347826"
+                                    data-abs-points="40"
+                                    style="color: rgb(44, 220, 0)">
+                                    17.39                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="12"
+                                       value="2 300 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="12"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="12">0.00</td>
+                            <td class="total-price" data-index="12">0</td>
+                            <td class="price-per-abs" data-index="12">0</td>
+                            <td class="silver-cost" data-index="12">0</td>
+                            <td class="price-with-silver" data-index="12">0</td>
+                        </tr>
+                                                <tr data-stone-index="13">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/58685" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень Начала">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/58685.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень Начала</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="13.363028953229"
+                                    data-abs-points="120"
+                                    style="color: rgb(155, 220, 0)">
+                                    13.36                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="13"
+                                       value="8 980 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="13"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="13">0.00</td>
+                            <td class="total-price" data-index="13">0</td>
+                            <td class="price-per-abs" data-index="13">0</td>
+                            <td class="silver-cost" data-index="13">0</td>
+                            <td class="price-with-silver" data-index="13">0</td>
+                        </tr>
+                                                <tr data-stone-index="14">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47275" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень Якшас">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47275.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень Якшас</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="15.503875968992"
+                                    data-abs-points="100"
+                                    style="color: rgb(96, 220, 0)">
+                                    15.50                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="14"
+                                       value="6 450 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="14"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="14">0.00</td>
+                            <td class="total-price" data-index="14">0</td>
+                            <td class="price-per-abs" data-index="14">0</td>
+                            <td class="silver-cost" data-index="14">0</td>
+                            <td class="price-with-silver" data-index="14">0</td>
+                        </tr>
+                                                <tr data-stone-index="15">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47276" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень асуров">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47276.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень асуров</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="17.142857142857"
+                                    data-abs-points="300"
+                                    style="color: rgb(51, 220, 0)">
+                                    17.14                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="15"
+                                       value="17 500 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="15"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="15">0.00</td>
+                            <td class="total-price" data-index="15">0</td>
+                            <td class="price-per-abs" data-index="15">0</td>
+                            <td class="silver-cost" data-index="15">0</td>
+                            <td class="price-with-silver" data-index="15">0</td>
+                        </tr>
+                                                <tr data-stone-index="16">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/68155" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень ада">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/68155.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень ада</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="15"
+                                    data-abs-points="900"
+                                    style="color: rgb(110, 220, 0)">
+                                    15.00                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="16"
+                                       value="60 000 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="16"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="16">0.00</td>
+                            <td class="total-price" data-index="16">0</td>
+                            <td class="price-per-abs" data-index="16">0</td>
+                            <td class="silver-cost" data-index="16">0</td>
+                            <td class="price-with-silver" data-index="16">0</td>
+                        </tr>
+                                                <tr data-stone-index="17">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47277" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень семи преград">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47277.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень семи преград</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="16.216216216216"
+                                    data-abs-points="60"
+                                    style="color: rgb(77, 220, 0)">
+                                    16.22                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="17"
+                                       value="3 700 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="17"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="17">0.00</td>
+                            <td class="total-price" data-index="17">0</td>
+                            <td class="price-per-abs" data-index="17">0</td>
+                            <td class="silver-cost" data-index="17">0</td>
+                            <td class="price-with-silver" data-index="17">0</td>
+                        </tr>
+                                                <tr data-stone-index="18">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47278" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень государя">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47278.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень государя</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="13.333333333333"
+                                    data-abs-points="180"
+                                    style="color: rgb(156, 220, 0)">
+                                    13.33                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="18"
+                                       value="13 500 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="18"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="18">0.00</td>
+                            <td class="total-price" data-index="18">0</td>
+                            <td class="price-per-abs" data-index="18">0</td>
+                            <td class="silver-cost" data-index="18">0</td>
+                            <td class="price-with-silver" data-index="18">0</td>
+                        </tr>
+                                                <tr data-stone-index="19">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/68156" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень гор">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/68156.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень гор</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="13.775510204082"
+                                    data-abs-points="540"
+                                    style="color: rgb(144, 220, 0)">
+                                    13.78                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="19"
+                                       value="39 200 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="19"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="19">0.00</td>
+                            <td class="total-price" data-index="19">0</td>
+                            <td class="price-per-abs" data-index="19">0</td>
+                            <td class="silver-cost" data-index="19">0</td>
+                            <td class="price-with-silver" data-index="19">0</td>
+                        </tr>
+                                                <tr data-stone-index="20">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/68151" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень магмы">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/68151.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень магмы</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="18.633540372671"
+                                    data-abs-points="30"
+                                    style="color: rgb(10, 220, 0)">
+                                    18.63                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="20"
+                                       value="1 610 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="20"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="20">0.00</td>
+                            <td class="total-price" data-index="20">0</td>
+                            <td class="price-per-abs" data-index="20">0</td>
+                            <td class="silver-cost" data-index="20">0</td>
+                            <td class="price-with-silver" data-index="20">0</td>
+                        </tr>
+                                                <tr data-stone-index="21">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47280" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Вулканический камень">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47280.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Вулканический камень</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="15"
+                                    data-abs-points="180"
+                                    style="color: rgb(110, 220, 0)">
+                                    15.00                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="21"
+                                       value="12 000 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="21"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="21">0.00</td>
+                            <td class="total-price" data-index="21">0</td>
+                            <td class="price-per-abs" data-index="21">0</td>
+                            <td class="silver-cost" data-index="21">0</td>
+                            <td class="price-with-silver" data-index="21">0</td>
+                        </tr>
+                                                <tr data-stone-index="22">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47264" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень потопов">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47264.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень потопов</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="10"
+                                    data-abs-points="10"
+                                    style="color: rgb(220, 193, 0)">
+                                    10.00                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="22"
+                                       value="1 000 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="22"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="22">0.00</td>
+                            <td class="total-price" data-index="22">0</td>
+                            <td class="price-per-abs" data-index="22">0</td>
+                            <td class="silver-cost" data-index="22">0</td>
+                            <td class="price-with-silver" data-index="22">0</td>
+                        </tr>
+                                                <tr data-stone-index="23">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/68152" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Глубинный камень">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/68152.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Глубинный камень</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="15"
+                                    data-abs-points="60"
+                                    style="color: rgb(110, 220, 0)">
+                                    15.00                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="23"
+                                       value="4 000 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="23"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="23">0.00</td>
+                            <td class="total-price" data-index="23">0</td>
+                            <td class="price-per-abs" data-index="23">0</td>
+                            <td class="silver-cost" data-index="23">0</td>
+                            <td class="price-with-silver" data-index="23">0</td>
+                        </tr>
+                                                <tr data-stone-index="24">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47269" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень небосвода">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47269.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень небосвода</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="15.942028985507"
+                                    data-abs-points="110"
+                                    style="color: rgb(84, 220, 0)">
+                                    15.94                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="24"
+                                       value="6 900 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="24"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="24">0.00</td>
+                            <td class="total-price" data-index="24">0</td>
+                            <td class="price-per-abs" data-index="24">0</td>
+                            <td class="silver-cost" data-index="24">0</td>
+                            <td class="price-with-silver" data-index="24">0</td>
+                        </tr>
+                                                <tr data-stone-index="25">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/68153" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Солнечный камень">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/68153.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Солнечный камень</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="16.09756097561"
+                                    data-abs-points="660"
+                                    style="color: rgb(80, 220, 0)">
+                                    16.10                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="25"
+                                       value="41 000 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="25"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="25">0.00</td>
+                            <td class="total-price" data-index="25">0</td>
+                            <td class="price-per-abs" data-index="25">0</td>
+                            <td class="silver-cost" data-index="25">0</td>
+                            <td class="price-with-silver" data-index="25">0</td>
+                        </tr>
+                                                <tr data-stone-index="26">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47273" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Звездный камень">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47273.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Звездный камень</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="4.1753653444676"
+                                    data-abs-points="40"
+                                    style="color: rgb(220, 32, 0)">
+                                    4.18                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="26"
+                                       value="9 580 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="26"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="26">0.00</td>
+                            <td class="total-price" data-index="26">0</td>
+                            <td class="price-per-abs" data-index="26">0</td>
+                            <td class="silver-cost" data-index="26">0</td>
+                            <td class="price-with-silver" data-index="26">0</td>
+                        </tr>
+                                                <tr data-stone-index="27">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/47274" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Мерцающий камень">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/47274.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Мерцающий камень</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="17.142857142857"
+                                    data-abs-points="120"
+                                    style="color: rgb(51, 220, 0)">
+                                    17.14                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="27"
+                                       value="7 000 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="27"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="27">0.00</td>
+                            <td class="total-price" data-index="27">0</td>
+                            <td class="price-per-abs" data-index="27">0</td>
+                            <td class="silver-cost" data-index="27">0</td>
+                            <td class="price-with-silver" data-index="27">0</td>
+                        </tr>
+                                                <tr data-stone-index="28">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/68154" 
+                                class="stone-icon-link" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                title="Камень созвездий">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/68154.png" 
+                                            alt="" 
+                                            onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text">Камень созвездий</span>
+                            </td>
+                            <td class="efficiency-cell">
+                                <span class="efficiency-value" 
+                                    data-base-efficiency="11.707317073171"
+                                    data-abs-points="720"
+                                    style="color: rgb(201, 220, 0)">
+                                    11.71                                </span>
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="price-input" 
+                                       data-index="28"
+                                       value="61 500 000" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       class="quantity-input" 
+                                       data-index="28"
+                                       value="0" 
+                                       placeholder="0"
+                                       inputmode="numeric">
+                            </td>
+                            <td class="expected-abs" data-index="28">0.00</td>
+                            <td class="total-price" data-index="28">0</td>
+                            <td class="price-per-abs" data-index="28">0</td>
+                            <td class="silver-cost" data-index="28">0</td>
+                            <td class="price-with-silver" data-index="28">0</td>
+                        </tr>
+                                            </tbody>
+                    <tfoot>
+                        <tr class="summary-row">
+                            <td colspan="3"></td>
+                            <td class="text-right"><strong>Суммарное:</strong></td>
+                            <td id="sumAbs" class="sum-value">0.00</td>
+                            <td id="sumPrice" class="sum-value">0</td>
+                            <td id="sumPricePerAbs" class="sum-value">0</td>
+                            <td id="sumSilver" class="sum-value">0</td>
+                            <td id="sumPriceWithSilver" class="sum-value">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                
+                <div class="calculation-settings">
+                    <h3>Что считаем?</h3>
+                    <div class="settings-row">
+                        <label>
+                            Тип
+                            <select id="calcType" class="calc-select">
+                                <option value="камни" selected>Камни</option>
+                                <option value="шмотки" >Шмотки</option>
+                            </select>
+                        </label>
+                        <label>
+                            Сколько?
+                            <input type="number" id="calcQuantity" class="calc-input" value="7" min="1">
+                        </label>
+                        <label>
+                            Нужно абсолютов
+                            <input type="text" id="neededAbs" class="calc-input needed-abs" value="504.00" readonly>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="info-block">
+                    <p><strong>Совет:</strong> Если у вас твины с древними монетами, одинаково выгодно тянуть камни светлого духа и асуров. Лагеря и государя не выгодно.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        const stonesData = [{"name":"\u0410\u043b\u043c\u0430\u0437\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044f","abs_points":100,"price":6980000,"id":21377},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0441\u0432\u0435\u0442\u043b\u043e\u0433\u043e \u0434\u0443\u0445\u0430","abs_points":300,"price":18000000,"id":38153},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0420\u0430\u043a\u0448\u0430\u0441\u0430","abs_points":900,"price":63800000,"id":38154},{"name":"\u041a\u0430\u043c\u0435\u043d\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044f","abs_points":70,"price":6910000,"id":21378},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u043b\u0430\u0433\u0435\u0440\u044f","abs_points":210,"price":20300000,"id":25154},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0426\u0437\u0438\u043d \u042e\u044d","abs_points":630,"price":64900000,"id":38155},{"name":"\u041b\u0435\u0434\u044f\u043d\u043e\u0439 \u043a\u0430\u043c\u0435\u043d\u044c","abs_points":10,"price":540000,"id":2004},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c '\u0413\u043e\u043b\u0443\u0431\u0430\u044f \u0437\u0432\u0435\u0437\u0434\u0430'","abs_points":30,"price":9000000,"id":2003},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c '\u0416\u0430\u0440 \u0434\u0440\u0430\u043a\u043e\u043d\u0430'","abs_points":50,"price":3200000,"id":2000},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c '\u0421\u0435\u0440\u0434\u0446\u0435 \u0434\u0440\u0430\u043a\u043e\u043d\u0430'","abs_points":150,"price":12400000,"id":58680},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0422\u0430\u0439\u0445\u0430\u043e","abs_points":40,"price":2200000,"id":58682},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0425\u0443\u0430\u0441\u044e\u0439","abs_points":120,"price":9300000,"id":58683},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0424\u0443 \u0421\u0438","abs_points":40,"price":2300000,"id":58684},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u041d\u0430\u0447\u0430\u043b\u0430","abs_points":120,"price":8980000,"id":58685},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u042f\u043a\u0448\u0430\u0441","abs_points":100,"price":6450000,"id":47275},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0430\u0441\u0443\u0440\u043e\u0432","abs_points":300,"price":17500000,"id":47276},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0430\u0434\u0430","abs_points":900,"price":60000000,"id":68155},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0441\u0435\u043c\u0438 \u043f\u0440\u0435\u0433\u0440\u0430\u0434","abs_points":60,"price":3700000,"id":47277},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0433\u043e\u0441\u0443\u0434\u0430\u0440\u044f","abs_points":180,"price":13500000,"id":47278},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0433\u043e\u0440","abs_points":540,"price":39200000,"id":68156},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u043c\u0430\u0433\u043c\u044b","abs_points":30,"price":1610000,"id":68151},{"name":"\u0412\u0443\u043b\u043a\u0430\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043a\u0430\u043c\u0435\u043d\u044c","abs_points":180,"price":12000000,"id":47280},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u043f\u043e\u0442\u043e\u043f\u043e\u0432","abs_points":10,"price":1000000,"id":47264},{"name":"\u0413\u043b\u0443\u0431\u0438\u043d\u043d\u044b\u0439 \u043a\u0430\u043c\u0435\u043d\u044c","abs_points":60,"price":4000000,"id":68152},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u043d\u0435\u0431\u043e\u0441\u0432\u043e\u0434\u0430","abs_points":110,"price":6900000,"id":47269},{"name":"\u0421\u043e\u043b\u043d\u0435\u0447\u043d\u044b\u0439 \u043a\u0430\u043c\u0435\u043d\u044c","abs_points":660,"price":41000000,"id":68153},{"name":"\u0417\u0432\u0435\u0437\u0434\u043d\u044b\u0439 \u043a\u0430\u043c\u0435\u043d\u044c","abs_points":40,"price":9580000,"id":47273},{"name":"\u041c\u0435\u0440\u0446\u0430\u044e\u0449\u0438\u0439 \u043a\u0430\u043c\u0435\u043d\u044c","abs_points":120,"price":7000000,"id":47274},{"name":"\u041a\u0430\u043c\u0435\u043d\u044c \u0441\u043e\u0437\u0432\u0435\u0437\u0434\u0438\u0439","abs_points":720,"price":61500000,"id":68154}];
+        
+        function formatWithSpaces(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+        
+        function parseNumber(str) {
+            return parseInt(str.toString().replace(/\s/g, ''), 10) || 0;
+        }
+        
+        function formatDisplay(num) {
+            return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+        
+        function calculateRow(index) {
+            const quantityInput = document.querySelector(`.quantity-input[data-index="${index}"]`);
+            const priceInput = document.querySelector(`.price-input[data-index="${index}"]`);
+            
+            const quantity = parseInt(quantityInput.value.replace(/\s/g, '')) || 0;
+            const price = parseNumber(priceInput.value);
+            const stone = stonesData[index];
+            
+            const expectedAbs = (stone.abs_points / 10) * quantity * 0.0199;
+            const totalPrice = quantity * price;
+            const pricePerAbs = expectedAbs > 0 ? totalPrice / expectedAbs : 0;
+            const silverCost = (stone.abs_points / 10) * quantity * 50000;
+            const priceWithSilver = expectedAbs > 0 ? (totalPrice + silverCost) / expectedAbs : 0;
+            
+            document.querySelector(`.expected-abs[data-index="${index}"]`).textContent = expectedAbs.toFixed(2);
+            document.querySelector(`.total-price[data-index="${index}"]`).textContent = formatDisplay(totalPrice);
+            document.querySelector(`.price-per-abs[data-index="${index}"]`).textContent = formatDisplay(pricePerAbs);
+            document.querySelector(`.silver-cost[data-index="${index}"]`).textContent = formatDisplay(silverCost);
+            document.querySelector(`.price-with-silver[data-index="${index}"]`).textContent = formatDisplay(priceWithSilver);
+            
+            quantityInput.dataset.expectedAbs = expectedAbs;
+            quantityInput.dataset.totalPrice = totalPrice;
+            quantityInput.dataset.silverCost = silverCost;
+            
+            calculateSummary();
+        }
+        
+        function calculateSummary() {
+            let sumAbs = 0;
+            let sumPrice = 0;
+            let sumSilver = 0;
+            
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                sumAbs += parseFloat(input.dataset.expectedAbs) || 0;
+                sumPrice += parseInt(input.dataset.totalPrice) || 0;
+                sumSilver += parseInt(input.dataset.silverCost) || 0;
+            });
+            
+            const sumPricePerAbs = sumAbs > 0 ? sumPrice / sumAbs : 0;
+            const sumPriceWithSilver = sumAbs > 0 ? (sumPrice + sumSilver) / sumAbs : 0;
+            
+            document.getElementById('sumAbs').textContent = sumAbs.toFixed(2);
+            document.getElementById('sumPrice').textContent = formatDisplay(sumPrice);
+            document.getElementById('sumPricePerAbs').textContent = formatDisplay(sumPricePerAbs);
+            document.getElementById('sumSilver').textContent = formatDisplay(sumSilver);
+            document.getElementById('sumPriceWithSilver').textContent = formatDisplay(sumPriceWithSilver);
+        }
+        
+        function calculateNeededAbs() {
+            const type = document.getElementById('calcType').value;
+            const quantity = parseInt(document.getElementById('calcQuantity').value) || 0;
+            
+            let neededAbs = 0;
+            if (type === 'камни') {
+                neededAbs = quantity * 18;
+            } else if (type === 'шмотки') {
+                neededAbs = quantity * 72;
+            }
+            
+            document.getElementById('neededAbs').value = neededAbs.toFixed(2);
+        }
+        
+function handleNumericInput(e) {
+    let value = e.target.value.replace(/[^\d]/g, '');
+    
+    if (value === '') {
+        e.target.value = '';
+        calculateRow(e.target.dataset.index);
+        return;
+    }
+    
+    const formatted = formatWithSpaces(parseInt(value, 10));
+    const cursorPos = e.target.selectionStart;
+    const oldLength = e.target.value.length;
+    
+    e.target.value = formatted;
+    
+    const newLength = formatted.length;
+    const diff = newLength - oldLength;
+    const newCursorPos = Math.max(0, cursorPos + diff);
+    
+    e.target.setSelectionRange(newCursorPos, newCursorPos);
+    
+    // Если изменилась цена - пересчитываем эффективность
+    if (e.target.classList.contains('price-input')) {
+        updateEfficiency(e.target.dataset.index, parseNumber(e.target.value));
+    }
+    
+    calculateRow(e.target.dataset.index);
+}
+
+// Функция пересчета эффективности
+function updateEfficiency(index, newPrice) {
+    const stone = stonesData[index];
+    const efficiencyElement = document.querySelector(`.efficiency-value[data-abs-points="${stone.abs_points}"]`);
+    
+    if (!efficiencyElement || newPrice === 0) return;
+    
+    // Пересчитываем эффективность: abs_points / (price / 1000000)
+    const newEfficiency = stone.abs_points / (newPrice / 1000000);
+    
+    // Обновляем текст
+    efficiencyElement.textContent = newEfficiency.toFixed(2);
+    
+    // Обновляем цвет
+    const color = getEfficiencyColor(newEfficiency);
+    efficiencyElement.style.color = color;
+}
+
+// Функция получения цвета (аналогична PHP)
+function getEfficiencyColor(efficiency) {
+    const minEff = 3;
+    const maxEff = 19;
+    
+    const normalized = Math.max(0, Math.min(1, (efficiency - minEff) / (maxEff - minEff)));
+    
+    let r, g, b;
+    if (normalized < 0.5) {
+        r = 220;
+        g = Math.round(220 * (normalized * 2));
+        b = 0;
+    } else {
+        r = Math.round(220 * (1 - ((normalized - 0.5) * 2)));
+        g = 220;
+        b = 0;
+    }
+    
+    return `rgb(${r}, ${g}, ${b})`;
+}
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('input', handleNumericInput);
+                input.addEventListener('focus', function() {
+                    this.select();
+                });
+            });
+            
+            document.querySelectorAll('.price-input').forEach(input => {
+                input.addEventListener('input', handleNumericInput);
+                input.addEventListener('focus', function() {
+                    this.select();
+                });
+            });
+            
+            document.getElementById('calcType').addEventListener('change', calculateNeededAbs);
+            document.getElementById('calcQuantity').addEventListener('input', calculateNeededAbs);
+            
+            calculateNeededAbs();
+        });
+    </script>
+    </div><!-- /.pw-page -->
+</body>
+</html>

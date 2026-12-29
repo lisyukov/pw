@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор рун</title>
+    <link rel="stylesheet" href="style.css?v=20261028-header">
+<link rel="stylesheet" href="portal.css"></head>
+<body>
+    <script src="portal.js"></script>
+    <div class="pw-page pw-page--runes">
+    <div class="container">
+        <header>
+            <h1>Калькулятор рун</h1>
+        </header>
+        
+        <main>
+            <div class="calculation-info">
+                <h3>Как пользоваться калькулятором</h3>
+                <p><strong>1.</strong> Введите количество рун каждого цвета и уровня, которые у вас есть.</p>
+                <p><strong>2.</strong> Руны всех цветов суммируются — можно крафтить из рун разного цвета.</p>
+                <p><strong>3.</strong> Для крафта каждой руны нужна <strong>1 отвязанная руна</strong> предыдущего уровня.</p>
+                <p><strong>4.</strong> Калькулятор покажет все возможные варианты крафта рун высшего уровня.</p>
+            </div>
+            
+            <div class="craft-results" id="craftResults">
+                <h3>Что можно сделать</h3>
+                <div class="no-results">Введите количество рун для расчета</div>
+            </div>
+            
+            <div class="calculator-wrapper">
+                <table class="stones-table" id="runesTable">
+                    <thead>
+                        <tr>
+                            <th>Цвет рун</th>
+                                                            <th class="rune-level-header">Ур. 1</th>
+                                                            <th class="rune-level-header">Ур. 2</th>
+                                                            <th class="rune-level-header">Ур. 3</th>
+                                                            <th class="rune-level-header">Ур. 4</th>
+                                                            <th class="rune-level-header">Ур. 5</th>
+                                                            <th class="rune-level-header">Ур. 6</th>
+                                                            <th class="rune-level-header">Ур. 7</th>
+                                                            <th class="rune-level-header">Ур. 8</th>
+                                                            <th class="rune-level-header">Ур. 9</th>
+                                                    </tr>
+                    </thead>
+                    <tbody>
+                                                <tr data-rune-color="green">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/52194" 
+                                   class="stone-icon-link" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   title="Изумрудная руна 10 ур.">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/52194.png" 
+                                             alt="" 
+                                             onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text rune-color-green">
+                                    Изумрудная руна                                </span>
+                            </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="1"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="2"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="3"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="4"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="5"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="6"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="7"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="8"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="green"
+                                           data-level="9"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                    </tr>
+                                                <tr data-rune-color="red">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/52214" 
+                                   class="stone-icon-link" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   title="Рубиновая руна 10 ур.">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/52214.png" 
+                                             alt="" 
+                                             onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text rune-color-red">
+                                    Рубиновая руна                                </span>
+                            </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="1"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="2"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="3"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="4"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="5"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="6"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="7"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="8"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="red"
+                                           data-level="9"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                    </tr>
+                                                <tr data-rune-color="blue">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/52204" 
+                                   class="stone-icon-link" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   title="Сапфировая руна 10 ур.">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/52204.png" 
+                                             alt="" 
+                                             onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text rune-color-blue">
+                                    Сапфировая руна                                </span>
+                            </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="1"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="2"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="3"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="4"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="5"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="6"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="7"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="8"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="blue"
+                                           data-level="9"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                    </tr>
+                                                <tr data-rune-color="silver">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/52224" 
+                                   class="stone-icon-link" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   title="Серебряная руна 10 ур.">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/52224.png" 
+                                             alt="" 
+                                             onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text rune-color-silver">
+                                    Серебряная руна                                </span>
+                            </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="1"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="2"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="3"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="4"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="5"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="6"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="7"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="8"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="silver"
+                                           data-level="9"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                    </tr>
+                                                <tr data-rune-color="gold">
+                            <td class="stone-name">
+                                <a href="https://pwdatabase.ru/items/52184" 
+                                   class="stone-icon-link" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   title="Золотая руна 10 ур.">
+                                    <span class="stone-icon">
+                                        <img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/52184.png" 
+                                             alt="" 
+                                             onerror="this.style.display='none'">
+                                    </span>
+                                </a>
+                                <span class="stone-name-text rune-color-gold">
+                                    Золотая руна                                </span>
+                            </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="1"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="2"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="3"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="4"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="5"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="6"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="7"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="8"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                            <td class="rune-input-cell">
+                                    <input type="number" 
+                                           class="rune-input" 
+                                           data-color="gold"
+                                           data-level="9"
+                                           min="0" 
+                                           value="0"
+                                           placeholder="0">
+                                </td>
+                                                    </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        const runes = {"green":{"name":"\u0418\u0437\u0443\u043c\u0440\u0443\u0434\u043d\u0430\u044f \u0440\u0443\u043d\u0430","color":"green","levels":{"1":52185,"2":52186,"3":52187,"4":52188,"5":52189,"6":52190,"7":52191,"8":52192,"9":52193,"10":52194}},"red":{"name":"\u0420\u0443\u0431\u0438\u043d\u043e\u0432\u0430\u044f \u0440\u0443\u043d\u0430","color":"red","levels":{"1":52205,"2":52206,"3":52207,"4":52208,"5":52209,"6":52210,"7":52211,"8":52212,"9":52213,"10":52214}},"blue":{"name":"\u0421\u0430\u043f\u0444\u0438\u0440\u043e\u0432\u0430\u044f \u0440\u0443\u043d\u0430","color":"blue","levels":{"1":52195,"2":52196,"3":52197,"4":52198,"5":52199,"6":52200,"7":52201,"8":52202,"9":52203,"10":52204}},"silver":{"name":"\u0421\u0435\u0440\u0435\u0431\u0440\u044f\u043d\u0430\u044f \u0440\u0443\u043d\u0430","color":"silver","levels":{"1":52215,"2":52216,"3":52217,"4":52218,"5":52219,"6":52220,"7":52221,"8":52222,"9":52223,"10":52224}},"gold":{"name":"\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u0440\u0443\u043d\u0430","color":"gold","levels":{"1":52175,"2":52176,"3":52177,"4":52178,"5":52179,"6":52180,"7":58181,"8":52182,"9":52183,"10":52184}}};
+        const maxLevel = 10;
+        const requirements = {"2":3,"3":3,"4":6,"5":4,"6":4,"7":6,"8":5,"9":5,"10":5};
+        
+        function calculateRunes() {
+            const totalByLevel = {};
+            const totalByColor = {};
+            
+            for (let level = 1; level < maxLevel; level++) {
+                totalByLevel[level] = 0;
+            }
+            
+            Object.keys(runes).forEach(color => {
+                totalByColor[color] = 0;
+            });
+            
+            document.querySelectorAll('.rune-input').forEach(input => {
+                const level = parseInt(input.dataset.level);
+                const color = input.dataset.color;
+                const count = parseInt(input.value) || 0;
+                totalByLevel[level] += count;
+                totalByColor[color] += count;
+            });
+            
+            const hasRunes = Object.values(totalByLevel).some(count => count > 0);
+            
+            if (!hasRunes) {
+                document.getElementById('craftResults').innerHTML = `
+                    
+                    <div class="no-results">Введите количество рун для расчета</div>
+                `;
+                return;
+            }
+            
+            // Определяем доминирующий цвет для иконок в результатах
+            let dominantColor = 'green';
+            let maxCount = 0;
+            for (const color in totalByColor) {
+                if (totalByColor[color] > maxCount) {
+                    maxCount = totalByColor[color];
+                    dominantColor = color;
+                }
+            }
+            
+            const craftOptions = calculateAllOptions(totalByLevel);
+            updateResultsBlock(craftOptions, dominantColor);
+        }
+        
+        function calculateAllOptions(totalByLevel) {
+            const options = [];
+            
+            // Создаем копию для симуляции каскадного крафта
+            let simulated = {};
+            for (let l = 1; l <= maxLevel; l++) {
+                simulated[l] = totalByLevel[l] || 0;
+            }
+            
+            // Проходим по всем уровням снизу вверх
+            for (let lvl = 1; lvl < maxLevel; lvl++) {
+                let needed = requirements[lvl + 1];
+                let available = simulated[lvl];
+                
+                // Если рун достаточно для крафта на следующий уровень
+                if (available >= needed) {
+                    let crafted = Math.floor(available / needed);
+                    let remaining = available % needed;
+                    
+                    // Добавляем скрафченное к следующему уровню для дальнейших расчетов
+                    simulated[lvl + 1] += crafted;
+                    
+                    // Проверяем, есть ли в этом пуле руны, полученные из низших уровней
+                    let isCascade = simulated[lvl] > (totalByLevel[lvl] || 0);
+                    
+                    options.push({
+                        targetLevel: lvl + 1,
+                        sourceLevel: lvl,
+                        crafted: crafted,
+                        remaining: remaining,
+                        unboundNeeded: crafted,
+                        needed: needed,
+                        totalSource: available,
+                        isCascade: isCascade
+                    });
+                }
+                // ВАЖНО: здесь нет break! Если на текущем уровне не хватает рун, 
+                // цикл просто идет дальше, чтобы проверить следующие уровни, 
+                // где у игрока могут быть свои собственные руны.
+            }
+            
+            return options;
+        }
+        
+        function updateResultsBlock(options, dominantColor) {
+            const container = document.getElementById('craftResults');
+            
+            if (options.length === 0) {
+                container.innerHTML = `
+                    <h3>Что можно сделать</h3>
+                    <div class="no-results">Недостаточно рун для крафта на следующий уровень.</div>
+                `;
+                return;
+            }
+            
+            let html = '<h3>Что можно сделать</h3>';
+            
+            options.forEach((option, index) => {
+                if (index > 0) {
+                    html += '<div class="craft-or">ИЛИ</div>';
+                }
+                
+                const targetIcon = getIconForLevel(option.targetLevel, dominantColor);
+                const cascadeNote = option.isCascade ? ' (с учетом каскада)' : '';
+                
+                html += `
+                    <div class="craft-option ${dominantColor}">
+                        <div class="craft-header">
+                            <div class="craft-icon">
+                                ${targetIcon ? `<img src="${targetIcon}" alt="">` : ''}
+                            </div>
+                            <span class="craft-count">${option.crafted}х</span>
+                            <span class="craft-level">руна ${option.targetLevel} уровня</span>
+                        </div>
+                        <div class="craft-details">
+                            Из <strong>${option.totalSource}</strong> рун ${option.sourceLevel} уровня (всех цветов${cascadeNote})<br>
+                            Остаток: <strong>${option.remaining}</strong> ${option.sourceLevel} уровня<br>
+                            Нужно <strong>${option.unboundNeeded}</strong> отвязанных рун ${option.sourceLevel} уровня
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        function getIconForLevel(level, color) {
+            const runeId = runes[color].levels[level];
+            if (runeId && runeId > 0) {
+                return `https://s3.regru.cloud/static.pwdatabase.ru/icons/items/${runeId}.png`;
+            }
+            return '';
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.rune-input').forEach(input => {
+                input.addEventListener('input', calculateRunes);
+            });
+            
+            calculateRunes();
+        });
+    </script>
+    </div><!-- /.pw-page -->
+</body>
+</html>

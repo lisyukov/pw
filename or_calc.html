@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фарм ОР с подпиской</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f2f7;color:#1c1c1e;font:14px/1.5 Inter,system-ui,sans-serif}header,section,article,footer{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 10px #0000000c}main{max-width:1280px;margin:auto;padding:18px;display:grid;gap:16px}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:17px}small,.muted{color:#636366}.prices,.columns{display:grid;gap:12px}.prices{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.columns{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}.field{background:#f2f2f7;border-radius:9px;padding:12px}.field a{color:#005fc7}input,select{font:inherit;padding:8px 10px;border:1px solid #d1d1d6;border-radius:8px;background:white;color:inherit}input{display:block;width:100%;margin-top:6px}label{font-weight:600}.settings{margin-top:14px;display:flex;align-items:center;gap:10px}.main-card{background:#eaf4ff;border:1px solid #bcdcff}.line{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #0001}.line strong{text-align:right;overflow-wrap:anywhere}.total{margin-top:10px;font-weight:700;color:#005fc7}footer{background:#007aff;color:white}output{font-size:clamp(22px,4vw,36px);font-weight:750;overflow-wrap:anywhere}details{margin-top:10px}summary{cursor:pointer}img{width:28px;height:28px;vertical-align:middle;margin-right:6px}
+ul{padding-left:20px;margin:8px 0}.item-icon{display:inline-grid;place-items:center;width:30px;height:30px;vertical-align:middle;margin-right:6px;background:#eaf4ff;border-radius:7px;color:#005fc7;text-decoration:none}.item-icon img{margin:0}.settings{flex-wrap:wrap}.verdict{margin-top:12px;padding:9px 12px;border-radius:8px;background:#fff;color:#333;font-weight:700}.verdict[data-result="profit"]{background:#def8e8;color:#126034}.verdict[data-result="loss"]{background:#ffe6e6;color:#922323}
+.subscription-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));align-items:end;gap:12px}.subscription-settings input,.subscription-settings select{display:block;width:100%;height:40px;margin-top:6px}.subscription-settings p{grid-column:1/-1;color:#636366}footer .loot-count{color:inherit}.loot-count{display:block;font-weight:400;color:#636366}
+footer{background:#fff;color:#1c1c1e}.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}.summary-grid>div{background:#f2f2f7;border-radius:9px;padding:12px;font-weight:600;color:#636366}.summary-grid output{display:block;font-size:clamp(16px,2vw,24px);color:#1c1c1e}.summary-grid [data-result="profit"] output,.summary-grid [data-result="profit"] small{color:#126034}.summary-grid [data-result="loss"] output,.summary-grid [data-result="loss"] small{color:#922323}#breakdown .loot-count{color:#636366;margin-top:8px}
+</style>
+<link rel="stylesheet" href="portal.css"><body><script src="portal.js"></script><main>
+<header><h1>Фарм ОР с подпиской</h1><p class="muted">Средняя стоимость лута за выбранный период</p></header>
+<section aria-label="Настройки"><div class="prices" id="prices"></div><label class="settings">Количество пачек <select id="packs"></select></label>
+<div class="settings subscription-settings"><label for="subscription">Стоимость карты небожителя (голд)<input id="subscription" type="text" inputmode="numeric" maxlength="20" value="98"></label><label>Цена 1 голда (юаней)<input id="gold-rate" type="text" inputmode="numeric" maxlength="20" value="1 400 000"></label><label>Дней фарма за 30 дней подписки <select id="days"></select></label><p id="card-cost"></p></div>
+<details><summary>Шансы и награды за сундук</summary><p>На персонажа в день: 5 сундуков с метеоритами и 2 сундука с рунами и камнями.</p><ul id="rewards"></ul></details></section>
+<div class="columns" id="columns"></div>
+<footer><h2>Общий итог</h2><p id="period" class="muted"></p><div class="summary-grid"><div>Стоимость лута<output id="total"></output></div><div>Карты на 30 дней<output id="cost"></output></div><div id="result-card">Чистый результат<output id="net"></output><small id="verdict" aria-live="polite"></small></div></div><div id="breakdown"></div></footer>
+</main>
+<script>
+const items = [[47494,'Метеорит'],[75379,'Великий метеорит'],[79068,'Камень божества'],[54335,'Руна 4 уровня']];
+const names = ['Дру','Страж','Коса','Син','Танк','Вар','Бард','Мист','Прист'];
+const format = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:4});
+const money = value => format.format(value) + ' юаней';
+const prices = document.querySelector('#prices');
+const packs = document.querySelector('#packs');
+const subscription = document.querySelector('#subscription');
+const goldRate = document.querySelector('#gold-rate');
+const days = document.querySelector('#days');
+const storageKey = PWStore.key;
+let saved = {};
+try { saved = JSON.parse(PWStore.get(storageKey)) || {}; } catch {}
+function icon(id) {
+  const name = items.find(item => item[0] === id)[1];
+  return '<a class="item-icon" tabindex="-1" href="https://pwdatabase.ru/items/'+id+'" target="_blank" rel="noopener" aria-label="'+name+' в PWDB" title="'+name+' в PWDB"><img src="https://s3.regru.cloud/static.pwdatabase.ru/icons/items/'+id+'.png" alt=""></a>';
+}
+document.querySelector('#rewards').innerHTML = [
+  [47494,'99,9% — 1 метеорит'], [47494,'0,09% — 10 метеоритов'],
+  [75379,'0,009% — 1 великий метеорит'], [75379,'0,001% — 10 великих метеоритов'],
+  [54335,'100% — 10 рун 4 уровня'], [79068,'100% — 1 камень божества']
+].map(([id,label]) => '<li>'+icon(id)+label+'</li>').join('');
+for (const [id,name] of items) {
+  const field = document.createElement('div');
+  field.className = 'field';
+  field.innerHTML = icon(id)+'<label for="price'+id+'">Цена · '+name+'</label><input id="price'+id+'" type="text" inputmode="numeric" maxlength="20" placeholder="0" autocomplete="off">';
+  prices.append(field);
+}
+for (let n=0;n<=50;n++) packs.add(new Option(n,n));
+packs.value = saved.packs ?? '1';
+if (!packs.value) packs.value = '1';
+for (const input of document.querySelectorAll('input')) {
+  if (typeof saved[input.id] === 'string') input.value = saved[input.id];
+}
+for (let n = 1; n <= 30; n++) days.add(new Option(n, n));
+days.value = saved.days ?? '30';
+if (!days.value) days.value = '30';
+function lootCount(meteor, great, rune, stone) {
+  return '<small class="loot-count">Метеориты: ≈ '+format.format(meteor)+' · Великие: ≈ '+format.format(great)+' · Руны: '+format.format(rune)+' · Камни божества: '+format.format(stone)+'</small>';
+}
+function line(label,value) {
+  return '<div class="line"><span>'+label+'</span><strong>'+money(value)+'</strong></div>';
+}
+function render() {
+  const [meteor,great,stone,rune] = [...prices.querySelectorAll('input')].map(input => Number(input.value.replace(/\D/g,'')));
+  const farmDays = Number(days.value);
+  const meteorChests = farmDays * 5;
+  const runeChests = farmDays * 2;
+  const meteorCount = meteorChests * (0.999 + 10 * 0.0009);
+  const greatCount = meteorChests * (0.00009 + 10 * 0.00001);
+  const runeCount = runeChests * 10;
+  const meteorLoot = meteorCount * meteor;
+  const greatLoot = greatCount * great;
+  const stoneCount = runeChests;
+  const stoneLoot = stoneCount * stone;
+  const runeLoot = runeCount * rune;
+  const character = meteorLoot+greatLoot+runeLoot+stoneLoot;
+  const pack = 9*character;
+  const count = Number(packs.value);
+  let cards = '<article class="main-card"><h2>Это Владу</h2><small>1 персонаж · 5 сундуков с метеоритами и 2 с рунами и камнями в день</small>'+line('Метеориты (≈ '+format.format(meteorCount)+' шт.)',meteorLoot)+line('Великие метеориты (≈ '+format.format(greatCount)+' шт.)',greatLoot)+line('Камни божества ('+format.format(stoneCount)+' шт.)',stoneLoot)+line('Руны 4 уровня ('+format.format(runeCount)+' шт.)',runeLoot)+'<p class="total">'+money(character)+'</p></article>';
+  for (let n=1;n<=count;n++) {
+    cards += '<article><h2>Пачка '+n+'</h2><small>9 персонажей · 45 сундуков с метеоритами и 18 с рунами и камнями в день</small>'+names.map(name=>line('Славик'+name+n,character)).join('')+'<p class="total">Итого по пачке · '+money(pack)+'</p>'+lootCount(9*meteorCount,9*greatCount,9*runeCount,9*stoneCount)+'</article>';
+  }
+  document.querySelector('#columns').innerHTML=cards;
+  document.querySelector('#total').textContent=money(character+count*pack);
+  const characters = 1 + 9*count;
+  const cardCost = Number(subscription.value.replace(/\D/g,''))*Number(goldRate.value.replace(/\D/g,''));
+  const cost = characters*cardCost;
+  const loot = character + count*pack;
+  const net = Math.round((loot-cost)*10000)/10000;
+  document.querySelector('#card-cost').textContent = 'Одна карта — '+money(cardCost);
+  const ready = [...document.querySelectorAll('input')].every(input => input.value.trim() !== '');
+  document.querySelector('#period').textContent = 'Дней фарма: '+farmDays+' · Персонажей: '+characters+' · Карт: '+characters;
+  document.querySelector('#cost').textContent = money(cost);
+  document.querySelector('#net').textContent = ready ? (net > 0 ? '+' : '')+money(net) : '—';
+  document.querySelector('#result-card').dataset.result = ready ? net > 0 ? 'profit' : net < 0 ? 'loss' : 'even' : 'pending';
+  document.querySelector('#verdict').textContent = !ready ? 'Введите все цены для сравнения' : net > 0 ? 'Фарм окупает карты' : net < 0 ? 'Фарм не окупает карты' : 'Фарм покрывает стоимость карт';
+  document.querySelector('#breakdown').innerHTML =
+    line('Лут Влада',character)+line('Лут всех пачек',count*pack)+
+    line('Карта Влада',cardCost)+line('Карты твинов',9*count*cardCost)+
+    lootCount(characters*meteorCount,characters*greatCount,characters*runeCount,characters*stoneCount);
+  const settings = Object.fromEntries([...document.querySelectorAll('input, select')].map(control=>[control.id,control.value]));
+  try { PWStore.put(storageKey,JSON.stringify(settings)); } catch {}
+
+}
+document.addEventListener('input',event=>{
+  if (!(event.target instanceof HTMLInputElement)) return;
+  const input=event.target;
+  const digits=input.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,15);
+  input.value=digits.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  render();
+});
+packs.addEventListener('change',render);
+days.addEventListener('change',render);
+render();
+</script></body></html>
