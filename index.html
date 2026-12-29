@@ -4,9 +4,15 @@
 <title>Инструменты персонажа · Perfect World</title>
 <link rel="stylesheet" href="style.css?v=5f84e2d42a"><link rel="stylesheet" href="portal.css?v=3">
 
-<script defer src="portal.js?v=e8709c81b2"></script>
+<link rel="stylesheet" href="home.css?v=9c925c95df">
+<script defer src="promocodes.js?v=ee70f1bbd6"></script>
+<script defer src="portal.js?v=bbd4e81533"></script>
 </head><body class="hub">
 
-<main><div class="catalog-head"><h1>Все разделы</h1><input type="search" id="pwSearch" placeholder="Поиск по названию или описанию" aria-label="Поиск по разделам"></div>
+<main class="home-layout" data-home-layout="strip"><div class="catalog-head"><h1>Все разделы</h1><input type="search" id="pwSearch" placeholder="Поиск по названию или описанию" aria-label="Поиск по разделам"></div>
+<aside class="promo-panel" hidden aria-labelledby="promoTitle">
+  <h2 id="promoTitle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8H8.5a2.5 2.5 0 1 1 2.5-2.5L12 8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z"/></svg>Актуальные промокоды</h2>
+  <ul id="promoList" class="promo-list"></ul><p id="promoStatus" role="status" hidden></p>
+</aside>
 <div id="portalHome"></div><p id="noMatch" hidden>Ничего не найдено. Попробуйте другое название.</p>
 <noscript>Для расчётов включите JavaScript в браузере.</noscript></main></body></html>
